@@ -1,0 +1,66 @@
+:root {
+  /* Palette: Ancient 360° Circular Wooden Reading Library */
+  --bg-void: #0d0704;
+  --bg-library-deep: #170d07;
+  --bg-library-mid: #28160c;
+  --bg-panel: rgba(29, 16, 9, 0.9);
+  --bg-panel-solid: #1e1008;
+
+  /* Warm Timber & Lantern Lighting Accents */
+  --wood-dark: #1d1008;
+  --wood-mid: #3a2011;
+  --wood-warm: #59331c;
+  --wood-trim: #764627;
+  --amber-lantern: #f5bd58;
+  --amber-soft: rgba(245, 189, 88, 0.22);
+
+  /* Ancient Book, Antique Gold & Aged Parchment Tokens */
+  --leather-dark: #1c0d07;
+  --leather-mid: #361a0f;
+  --leather-highlight: #532a18;
+  --leather-border: #7a4c28;
+  --brass-dark: #69491b;
+  --brass-mid: #b88839;
+  --brass-bright: #e6c16e;
+  --parchment-light: #f4e7c8;
+  --parchment-mid: #e2cca2;
+  --parchment-char: #4e311a;
+  --parchment-ash: #24140a;
+
+  /* Text Hierarchy */
+  --text-primary: #fbf2e1;
+  --text-secondary: #e1ceb0;
+  --text-muted: #b89d76;
+  --text-ink: #23140b;
+
+  /* Antique Borders & Highlights */
+  --border-subtle: rgba(230, 193, 110, 0.28);
+  --border-strong: rgba(230, 193, 110, 0.68);
+  --focus-gold: #f6c968;
+
+  /* Typography (Zero external font APIs) */
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Elevation & Z-Layers */
+  --z-backdrop: 1;
+  --z-particles: 4;
+  --z-shelves: 10;
+  --z-hud: 25;
+  --z-scrim: 40;
+  --z-book-stage: 50;
+
+  /* Motion Timing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-medium: 420ms;
+  --duration-slow: 680ms;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+}

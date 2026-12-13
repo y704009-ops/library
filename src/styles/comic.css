@@ -1,0 +1,751 @@
+/* Ancient Leather-Bound Open Comic Book Reader & Back Cover */
+
+/* Keep the Ancient Circular Reading Library clearly visible around the 65–75% floating book */
+.book-overlay-scrim--reading {
+  background: radial-gradient(circle at 50% 48%, rgba(28, 15, 7, 0.25), rgba(10, 5, 2, 0.56));
+  backdrop-filter: blur(1.5px);
+  padding: 18px 20px 28px;
+}
+
+.comic-reader-stage {
+  position: relative;
+  z-index: var(--z-book-stage);
+  width: clamp(760px, 70vw, 1080px);
+  max-width: 95vw;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: reader-float-in 420ms var(--ease-cinematic) both;
+}
+
+@keyframes reader-float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.comic-reader-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Ancient Leather-Bound Open Tome Shell (~65-75% viewport width on desktop) */
+.comic-tome-frame {
+  position: relative;
+  padding: 15px 19px 17px;
+  border-radius: 16px 20px 20px 16px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(122, 68, 36, 0.28), transparent 46%),
+    radial-gradient(circle at 80% 85%, rgba(80, 26, 22, 0.28), transparent 46%),
+    linear-gradient(145deg, var(--leather-highlight) 0%, var(--leather-mid) 46%, var(--leather-dark) 100%);
+  border: 2.5px solid var(--brass-mid);
+  box-shadow:
+    0 34px 74px rgba(0, 0, 0, 0.84),
+    0 0 42px rgba(245, 189, 88, 0.14),
+    inset 0 0 34px rgba(0, 0, 0, 0.7);
+  transition: transform var(--duration-medium) var(--ease-cinematic), opacity var(--duration-medium) ease;
+}
+
+/* Antique Gold Metallic Decorative Inner Border */
+.comic-tome-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 11px 14px 14px 11px;
+  border: 1.5px solid rgba(230, 193, 110, 0.48);
+  pointer-events: none;
+}
+
+/* Worn & Burnt Parchment Page Depth along Bottom Edge */
+.comic-tome-frame::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -10px;
+  height: 12px;
+  border-radius: 0 0 12px 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--parchment-mid) 0px,
+    var(--parchment-char) 18px,
+    var(--parchment-light) 34px,
+    var(--parchment-ash) 48px
+  );
+  border-bottom: 2px solid #160b05;
+  pointer-events: none;
+}
+
+/* Closing book animation */
+.comic-tome-frame--closing {
+  animation: tome-close-anim 440ms var(--ease-cinematic) forwards;
+}
+
+@keyframes tome-close-anim {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(0.74) rotateY(-18deg);
+  }
+}
+
+/* Open Spread: Left Story/Panels Leaf + Right Fact/Character Leaf */
+.comic-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.92fr);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #452713;
+  box-shadow:
+    inset 0 0 28px rgba(48, 28, 12, 0.48),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.comic-spread--turn-next {
+  animation: page-turn-next 280ms var(--ease-cinematic) both;
+}
+
+.comic-spread--turn-prev {
+  animation: page-turn-prev 280ms var(--ease-cinematic) both;
+}
+
+@keyframes page-turn-next {
+  from {
+    opacity: 0.35;
+    transform: translate3d(18px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes page-turn-prev {
+  from {
+    opacity: 0.35;
+    transform: translate3d(-18px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Thick Yellowish Aged Parchment Leaves with Burnt Corners */
+.comic-leaf {
+  position: relative;
+  padding: 20px 22px;
+  color: var(--text-ink);
+  background:
+    radial-gradient(circle at 6% 8%, rgba(75, 45, 22, 0.28), transparent 24%),
+    radial-gradient(circle at 96% 6%, rgba(75, 45, 22, 0.24), transparent 22%),
+    radial-gradient(circle at 94% 94%, rgba(56, 31, 15, 0.32), transparent 28%),
+    radial-gradient(circle at 8% 95%, rgba(56, 31, 15, 0.3), transparent 26%),
+    linear-gradient(180deg, #f5e9ce 0%, #ead9b4 54%, #dec698 100%);
+}
+
+.comic-leaf--story {
+  border-right: 3px solid rgba(72, 43, 21, 0.38);
+  box-shadow: inset -18px 0 24px rgba(72, 43, 21, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comic-leaf--mentor {
+  box-shadow: inset 18px 0 24px rgba(72, 43, 21, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Page Header */
+.comic-page-header {
+  border-bottom: 1.5px solid rgba(94, 59, 32, 0.3);
+  padding-bottom: 8px;
+}
+
+.comic-page-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comic-page-badge {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: #2c170b;
+  color: var(--brass-bright);
+  border: 1px solid var(--brass-mid);
+}
+
+.comic-objective-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #5c2b16;
+  background: rgba(184, 136, 57, 0.18);
+  border: 1px solid rgba(139, 94, 34, 0.38);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+}
+
+.comic-chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.8vw, 1.44rem);
+  line-height: 1.16;
+  color: #1e1007;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.comic-chapter-subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b3818;
+}
+
+/* Visual Panels Grid (2 to 4 panels per page) — Warm Inked Illustrated Frames */
+.comic-panels-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.comic-panel {
+  position: relative;
+  padding: 10px 12px 11px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #2b180d, #1d0f08);
+  border: 1.5px solid #6e4523;
+  box-shadow:
+    0 4px 12px rgba(24, 14, 7, 0.25),
+    inset 0 0 18px rgba(184, 136, 57, 0.08);
+  color: var(--text-primary);
+}
+
+.comic-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.comic-panel-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+}
+
+.comic-panel-scene {
+  font-size: 0.72rem;
+  color: #d6c09d;
+  font-style: italic;
+}
+
+.comic-panel-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Speaker-coded Storybook Speech Bubbles */
+.speech-bubble {
+  position: relative;
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  border: 1px solid transparent;
+}
+
+.speech-bubble-speaker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 6px;
+}
+
+.speech-bubble--nova {
+  background: rgba(23, 78, 96, 0.42);
+  border-color: rgba(114, 198, 214, 0.45);
+  color: #f3fbfc;
+}
+
+.speech-bubble--nova .speech-bubble-speaker {
+  color: #8ee4f5;
+}
+
+.speech-bubble--pix {
+  background: rgba(29, 79, 58, 0.44);
+  border-color: rgba(116, 207, 166, 0.45);
+  color: #f1fbf6;
+}
+
+.speech-bubble--pix .speech-bubble-speaker {
+  color: #8ee8bf;
+}
+
+.speech-bubble--cipher {
+  background: rgba(88, 60, 22, 0.5);
+  border-color: rgba(230, 193, 110, 0.52);
+  color: #fdf8eb;
+}
+
+.speech-bubble--cipher .speech-bubble-speaker {
+  color: #f5d37d;
+}
+
+.speech-bubble--shadowbyte {
+  background: rgba(78, 25, 42, 0.54);
+  border-color: rgba(212, 118, 148, 0.48);
+  color: #fdf2f6;
+}
+
+.speech-bubble--shadowbyte .speech-bubble-speaker {
+  color: #f5a6be;
+}
+
+.speech-bubble--alert {
+  background: rgba(120, 58, 14, 0.52);
+  border-color: rgba(245, 189, 88, 0.62);
+  color: #fff9eb;
+}
+
+.speech-bubble--alert .speech-bubble-speaker {
+  color: #ffd77a;
+}
+
+.speech-bubble--neutral {
+  background: rgba(66, 48, 34, 0.55);
+  border-color: rgba(196, 169, 130, 0.42);
+  color: #faf4ea;
+}
+
+.speech-bubble--neutral .speech-bubble-speaker {
+  color: #e6d3b5;
+}
+
+/* Page 1 & Page 2 Editable Academic Fields */
+.editable-academic-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 250, 236, 0.82);
+  border: 1.5px dashed #8a5a36;
+}
+
+.editable-academic-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #3f2716;
+}
+
+.editable-academic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.editable-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.editable-field label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4b311e;
+}
+
+.editable-field input {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid #a0734b;
+  background: #fffdf7;
+  color: #1f140d;
+  font-family: inherit;
+  font-size: 0.78rem;
+}
+
+.editable-field input:focus-visible {
+  outline: 2px solid #8d5c1e;
+  outline-offset: 1px;
+}
+
+/* Closing Story Line */
+.comic-closing-banner {
+  padding: 8px 11px;
+  border-left: 3px solid #8a5722;
+  background: rgba(138, 87, 34, 0.12);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #24140a;
+}
+
+/* Unique Page-Specific Character Cutout — Antique Brass Vignette */
+.character-cutout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(230, 193, 110, 0.14), transparent 64%),
+    linear-gradient(165deg, #26140a 0%, #1a0d06 60%, #120803 100%);
+  border: 1.5px solid rgba(184, 136, 57, 0.65);
+  box-shadow:
+    0 10px 24px rgba(14, 8, 4, 0.34),
+    inset 0 0 18px rgba(184, 136, 57, 0.12);
+  color: var(--text-primary);
+}
+
+.character-cutout--purple {
+  border-color: rgba(196, 152, 92, 0.7);
+}
+
+.character-cutout--amber,
+.character-cutout--gold {
+  border-color: rgba(230, 193, 110, 0.8);
+}
+
+.character-cutout--teal {
+  border-color: rgba(168, 158, 102, 0.72);
+}
+
+.character-cutout-figure {
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cutout-float 4.2s ease-in-out infinite;
+}
+
+@keyframes cutout-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.character-cutout-role {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(184, 136, 57, 0.2);
+  border: 1px solid rgba(230, 193, 110, 0.45);
+  color: var(--brass-bright);
+}
+
+.character-cutout-name {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  color: var(--parchment-light);
+}
+
+.character-cutout-pose {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.character-cutout-asset-tag {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(13, 7, 4, 0.65);
+}
+
+/* Educational Fact Box — Antique Brass Field Plaque */
+.fact-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #27150b, #190d06);
+  border: 1.5px solid rgba(230, 193, 110, 0.62);
+  box-shadow:
+    0 6px 18px rgba(24, 14, 8, 0.24),
+    inset 0 0 18px rgba(184, 136, 57, 0.1);
+  color: var(--text-primary);
+}
+
+.fact-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--brass-bright);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fact-box-text {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: #efe2c8;
+}
+
+/* Page Navigation Bar */
+.page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(24, 13, 6, 0.9);
+  border: 1px solid rgba(230, 193, 110, 0.34);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(230, 193, 110, 0.45);
+  background: rgba(48, 26, 13, 0.92);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition:
+    transform var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--brass-bright);
+  box-shadow: 0 0 16px rgba(230, 193, 110, 0.35);
+}
+
+.nav-btn--close-book {
+  background: linear-gradient(135deg, #c9973e, #986b22);
+  border-color: #f6d584;
+  color: #180b04;
+  box-shadow: 0 0 18px rgba(201, 151, 62, 0.38);
+}
+
+.nav-btn--close-book:hover:not(:disabled) {
+  box-shadow: 0 0 26px rgba(230, 193, 110, 0.58);
+}
+
+.page-progress-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-counter-label {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brass-bright);
+}
+
+.page-progress-track {
+  width: min(190px, 30vw);
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(230, 193, 110, 0.2);
+  overflow: hidden;
+}
+
+.page-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #b88839, #f5bd58);
+  transition: width 240ms var(--ease-cinematic);
+}
+
+/* Back Cover View & Return-to-Shelf Animation */
+.back-cover-stage {
+  position: relative;
+  z-index: var(--z-book-stage);
+  width: min(560px, 94vw);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: reader-float-in 380ms var(--ease-cinematic) both;
+}
+
+.back-cover-stage--returning .ancient-tome {
+  animation: return-to-shelf 480ms var(--ease-cinematic) forwards;
+}
+
+@keyframes return-to-shelf {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -140px, 0) scale(0.22);
+  }
+}
+
+.tome-back-cover-badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(184, 136, 57, 0.22);
+  border: 1px solid var(--brass-mid);
+  color: var(--brass-bright);
+}
+
+/* Milestone 3 Post-Return Course Completion Hook Modal */
+.completion-hook-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 6, 3, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.completion-hook-card {
+  width: min(480px, 100%);
+  padding: 24px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(40, 21, 11, 0.98), rgba(22, 11, 6, 0.98));
+  border: 1.5px solid var(--brass-mid);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.82),
+    0 0 36px rgba(230, 193, 110, 0.18);
+  text-align: center;
+}
+
+.completion-hook-card h2 {
+  margin: 8px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--text-primary);
+}
+
+.completion-hook-card p {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Tablet & Mobile Responsive Rules */
+@media (max-width: 1080px) {
+  .comic-reader-stage {
+    width: min(94vw, 860px);
+  }
+}
+
+@media (max-width: 720px) {
+  .comic-reader-stage {
+    width: 96vw;
+  }
+
+  .comic-tome-frame {
+    padding: 10px 10px 12px;
+  }
+
+  /* Single readable page layout on mobile */
+  .comic-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .comic-leaf {
+    padding: 16px 14px;
+  }
+
+  .comic-leaf--story {
+    border-right: none;
+    border-bottom: 3px solid rgba(72, 43, 21, 0.34);
+  }
+
+  .editable-academic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-navigation {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .page-progress-center {
+    order: -1;
+    width: 100%;
+  }
+
+  .page-progress-track {
+    width: 70%;
+  }
+
+  .nav-btn {
+    flex: 1 1 42%;
+    justify-content: center;
+  }
+}
