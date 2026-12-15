@@ -16,15 +16,16 @@ function prefersReducedMotion() {
 }
 
 /**
- * State Machine (Milestones 1 & 2, with Milestone 3 completion hook):
- * 'library' -> 'floatingBook' -> 'bookClasp' -> 'unlocking'
- *   -> 'reading' (Pages 1–15) -> 'closingBook' -> 'backCover'
- *   -> 'returningToShelf' -> 'library' (+ post-return completionHookOpen)
+ * State Machine:
+ * 'onShelf' -> 'extracting' -> 'centered' -> 'returning' -> 'onShelf'
+ * Preserves existing reader states:
+ *   'reading' (Pages 1–15) -> 'closingBook' -> 'backCover' -> 'returningToShelf' -> 'onShelf'
  */
 export function App() {
-  const [appState, setAppState] = useState('library');
+  const [appState, setAppState] = useState('onShelf');
   const [activeBookId, setActiveBookId] = useState(null);
   const [selectedCopy, setSelectedCopy] = useState(null);
+  const [bookOriginRect, setBookOriginRect] = useState(null);
   const [comicPageIndex, setComicPageIndex] = useState(1);
   const [turnDirection, setTurnDirection] = useState('next');
   const [soundEnabled, setSoundEnabled] = useState(false); // Strictly OFF by default
@@ -51,61 +52,78 @@ export function App() {
     }
   }, []);
 
-  const handleSelectBook = useCallback(
-    (copy) => {
+  const startBookExtraction = useCallback(
+    (copy, originRect = null) => {
+      // Prevent multiple clicks during extraction or while centered/returning
+      if (appState !== 'onShelf') return;
+
       clearPendingTimer();
       lastTriggerElRef.current = document.activeElement;
-      // Every visible book copy resolves to the exact same featured book ID
       setActiveBookId(copy.bookId || FEATURED_BOOK_ID);
       setSelectedCopy(copy);
+      setBookOriginRect(originRect);
       setComicPageIndex(1);
       setTurnDirection('next');
       setCompletionHookOpen(false);
-      setAppState('floatingBook');
       playUiTone(soundEnabled, 'select');
+
+      if (prefersReducedMotion()) {
+        setAppState('centered');
+        return;
+      }
+
+      setAppState('extracting');
+      transitionTimerRef.current = setTimeout(() => {
+        transitionTimerRef.current = null;
+        setAppState('centered');
+      }, 2200);
     },
-    [clearPendingTimer, soundEnabled],
+    [appState, clearPendingTimer, soundEnabled],
+  );
+
+  const handleSelectBook = useCallback(
+    (copy, originRect) => {
+      startBookExtraction(copy, originRect);
+    },
+    [startBookExtraction],
   );
 
   const handleEnterFromStage4 = useCallback(
     (copy) => {
-      clearPendingTimer();
-      lastTriggerElRef.current = document.activeElement;
-      setActiveBookId(copy.bookId || FEATURED_BOOK_ID);
-      setSelectedCopy(copy);
-      setComicPageIndex(1);
-      setTurnDirection('next');
-      setCompletionHookOpen(false);
-      // Book animates forward from the shelf directly into the sealed antique clasp state
-      setAppState('bookClasp');
-      playUiTone(soundEnabled, 'select');
+      startBookExtraction(copy, null);
     },
-    [clearPendingTimer, soundEnabled],
+    [startBookExtraction],
   );
 
-  const handleEnterWorld = useCallback(() => {
-    if (appState !== 'floatingBook') return;
-    setAppState('bookClasp');
+  const handleCenteredBookClick = useCallback(() => {
+    // Only allow opening PIN interface once the book has settled in the center
+    if (appState !== 'centered') return;
     playUiTone(soundEnabled, 'select');
-  }, [appState, soundEnabled]);
-
-  const handleUnlockClasp = useCallback(() => {
-    if (appState !== 'bookClasp') return;
-    playUiTone(soundEnabled, 'unlock');
-
-    if (prefersReducedMotion()) {
-      setComicPageIndex(1);
-      setAppState('reading');
-      return;
-    }
-
     setAppState('unlocking');
-    transitionTimerRef.current = setTimeout(() => {
-      setComicPageIndex(1);
-      setAppState('reading');
-      transitionTimerRef.current = null;
-    }, 420);
   }, [appState, soundEnabled]);
+
+  const handleBackToCentered = useCallback(() => {
+    if (appState !== 'unlocking') return;
+    playUiTone(soundEnabled, 'turn');
+    setAppState('centered');
+  }, [appState, soundEnabled]);
+
+  /**
+   * Placeholder PIN validation hook ready for future authentication integration.
+   * Intentionally does not hardcode a PIN or perform real authentication.
+   */
+  const handleValidatePin = useCallback(
+    async (pin) => {
+      playUiTone(soundEnabled, 'select');
+      return {
+        status: 'pending_integration',
+        pinLength: pin.length,
+        message:
+          'Seal code received. Authentication validation is ready for future integration.',
+      };
+    },
+    [soundEnabled],
+  );
 
   const handlePreviousPage = useCallback(() => {
     setComicPageIndex((prev) => {
@@ -146,9 +164,10 @@ export function App() {
     playUiTone(soundEnabled, 'select');
 
     const finishReturnToLibrary = () => {
-      setAppState('library');
+      setAppState('onShelf');
       setActiveBookId(null);
       setSelectedCopy(null);
+      setBookOriginRect(null);
       // Trigger Milestone 3 course-completion popup hook ONLY after returning to the library
       setCompletionHookOpen(true);
     };
@@ -165,13 +184,38 @@ export function App() {
     }, 480);
   }, [appState, soundEnabled]);
 
-  const handleReturnToShelfImmediate = useCallback(() => {
+  const handleReturnToShelf = useCallback(() => {
+    if (appState === 'onShelf' || appState === 'extracting' || appState === 'returning') {
+      return;
+    }
     clearPendingTimer();
-    setAppState('library');
-    setActiveBookId(null);
-    setSelectedCopy(null);
-    restoreShelfFocus();
-  }, [clearPendingTimer, restoreShelfFocus]);
+
+    const finishReturn = () => {
+      setAppState('onShelf');
+      setActiveBookId(null);
+      setSelectedCopy(null);
+      setBookOriginRect(null);
+      restoreShelfFocus();
+    };
+
+    if (
+      prefersReducedMotion() ||
+      appState === 'reading' ||
+      appState === 'closingBook' ||
+      appState === 'backCover' ||
+      appState === 'returningToShelf'
+    ) {
+      finishReturn();
+      return;
+    }
+
+    playUiTone(soundEnabled, 'turn');
+    setAppState('returning');
+    transitionTimerRef.current = setTimeout(() => {
+      transitionTimerRef.current = null;
+      finishReturn();
+    }, 900);
+  }, [appState, clearPendingTimer, restoreShelfFocus, soundEnabled]);
 
   const handleDismissCompletionHook = useCallback(() => {
     setCompletionHookOpen(false);
@@ -182,7 +226,7 @@ export function App() {
     setSoundEnabled((prev) => !prev);
   }, []);
 
-  const isOverlayActive = appState !== 'library' && activeBookId === FEATURED_BOOK_ID;
+  const isOverlayActive = appState !== 'onShelf' && activeBookId === FEATURED_BOOK_ID;
 
   // Prevent background body double-scrollbar when an overlay modal/reader is active
   useEffect(() => {
@@ -195,9 +239,13 @@ export function App() {
       document.body.style.overflow = '';
     };
   }, [isOverlayActive, completionHookOpen]);
+
   const isEntryOverlay =
     isOverlayActive &&
-    (appState === 'floatingBook' || appState === 'bookClasp' || appState === 'unlocking');
+    (appState === 'extracting' ||
+      appState === 'centered' ||
+      appState === 'unlocking' ||
+      appState === 'returning');
   const isReaderOverlay =
     isOverlayActive && (appState === 'reading' || appState === 'closingBook');
   const isBackCoverOverlay =
@@ -218,9 +266,11 @@ export function App() {
         <FloatingBook
           stage={appState}
           selectedCopy={selectedCopy}
-          onEnterWorld={handleEnterWorld}
-          onUnlockClasp={handleUnlockClasp}
-          onReturnToShelf={handleReturnToShelfImmediate}
+          originRect={bookOriginRect}
+          onCenteredBookClick={handleCenteredBookClick}
+          onBackToCentered={handleBackToCentered}
+          onValidatePin={handleValidatePin}
+          onReturnToShelf={handleReturnToShelf}
         />
       ) : null}
 
@@ -232,7 +282,7 @@ export function App() {
           onPreviousPage={handlePreviousPage}
           onNextPage={handleNextPage}
           onCloseBook={handleCloseBook}
-          onReturnToShelfImmediate={handleReturnToShelfImmediate}
+          onReturnToShelfImmediate={handleReturnToShelf}
         />
       ) : null}
 
@@ -245,7 +295,7 @@ export function App() {
       ) : null}
 
       {/* Milestone 3 Course-Completion Popup Hook (triggered only after returning to library) */}
-      {completionHookOpen && appState === 'library' ? (
+      {completionHookOpen && appState === 'onShelf' ? (
         <div
           className="completion-hook-scrim"
           role="dialog"

@@ -1,79 +1,118 @@
 import { FEATURED_BOOK } from '../data/bookMetadata';
-import shelfLeatherImg from '../assets/book/book-shelf-leather.jpg';
+import { SPINE_PALETTES } from '../data/bookshelfLayout';
+
+const MEDIEVAL_SYMBOLS = {
+  shield: (
+    <path
+      d="M12 2.5 L20 6 V12.5 C20 17.5 16.5 20.5 12 22.5 C7.5 20.5 4 17.5 4 12.5 V6 Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+    />
+  ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M12 3.5 V20.5 M3.5 12 H20.5" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+    </>
+  ),
+  crescent: (
+    <path
+      d="M14.5 4.5 A7.5 7.5 0 1 0 19.5 16.5 A6 6 0 1 1 14.5 4.5 Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+  ),
+  diamond: (
+    <>
+      <path d="M12 3 L19 12 L12 21 L5 12 Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+    </>
+  ),
+};
+
+const SYMBOL_KEYS = Object.keys(MEDIEVAL_SYMBOLS);
 
 /**
- * The single interactive Cyber Chronicles ancient leather-bound book
- * mounted on the center bookshelf alcove.
- * Rendered at native Stage-4 resolution and scaled down in earlier stages
- * so text, gold embossing, and crest never blur from CSS upscaling.
+ * Individual interactive medieval antique book placed on a library shelf.
+ * Each book has its own balanced palette, symbol ornament, and proportions,
+ * while Cyber Chronicles has its own distinctive embossed gold-and-leather cover.
  */
-export function BookItem({ isFocusedStage, isSelected, onSelectBook }) {
+export function BookItem({ book, bayName, isExtracted, isDisabled, onSelectBook }) {
+  const palette = SPINE_PALETTES[book.palette] || SPINE_PALETTES.umber;
+  const isFeatured = Boolean(book.isFeatured);
+  const symbolKey =
+    book.symbol || SYMBOL_KEYS[book.id.length % SYMBOL_KEYS.length];
+
   return (
     <button
       type="button"
-      className={`shelf-cyber-tome ${isFocusedStage ? 'shelf-cyber-tome--focused' : ''} ${
-        isSelected ? 'shelf-cyber-tome--selected' : ''
+      className={`shelf-book-btn ${isFeatured ? 'shelf-book-btn--featured' : ''} ${
+        isExtracted ? 'shelf-book-btn--extracted' : ''
       }`}
-      onClick={onSelectBook}
-      aria-label={`Select ${FEATURED_BOOK.title}: ${FEATURED_BOOK.subtitle} from the center bookshelf`}
-      data-book-id={FEATURED_BOOK.id}
+      style={{
+        '--spine-base': palette.base,
+        '--spine-light': palette.light,
+        '--spine-dark': palette.dark,
+        '--spine-trim': palette.trim,
+        '--book-flex': book.widthRatio || 1,
+        '--book-height': `${Math.round((book.heightRatio || 0.92) * 100)}%`,
+        '--book-tilt': `${book.tiltDeg || 0}deg`,
+      }}
+      onClick={(event) => {
+        if (isDisabled || isExtracted) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        onSelectBook(
+          {
+            ...book,
+            symbol: symbolKey,
+          },
+          bayName,
+          {
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height,
+            centerX: rect.left + rect.width / 2,
+            centerY: rect.top + rect.height / 2,
+          },
+        );
+      }}
+      disabled={isDisabled || isExtracted}
+      title={isFeatured ? `${FEATURED_BOOK.title}: ${FEATURED_BOOK.subtitle}` : book.title}
+      aria-label={
+        isFeatured
+          ? `${FEATURED_BOOK.title}: ${FEATURED_BOOK.subtitle} in ${bayName}`
+          : `${book.title} in ${bayName}`
+      }
+      data-book-id={book.id}
     >
-      {/* Warm golden aura radiating behind the book */}
-      <span className="shelf-tome-halo" aria-hidden="true" />
-
-      <span className="shelf-tome-physical" aria-hidden="true">
-        {/* Thick aged yellowish parchment edges */}
-        <span className="shelf-tome-pages" />
-        <span className="shelf-tome-pages-bottom" />
-
-        {/* Dark-brown leather cover with antique gold embossing */}
-        <span className="shelf-tome-cover">
-          <img src={shelfLeatherImg} alt="" className="shelf-tome-leather-tex" />
-          <span className="shelf-tome-spine" />
-
-          <span className="shelf-tome-gold-frame">
-            <span className="shelf-corner shelf-corner--tl" />
-            <span className="shelf-corner shelf-corner--tr" />
-            <span className="shelf-corner shelf-corner--bl" />
-            <span className="shelf-corner shelf-corner--br" />
-
-            <svg
-              className="shelf-tome-crest"
-              viewBox="0 0 64 64"
-              width="48"
-              height="48"
-              aria-hidden="true"
-            >
+      <span className="shelf-book-spine" aria-hidden="true">
+        <span className="shelf-book-band shelf-book-band--top" />
+        {isFeatured ? (
+          <span className="shelf-book-featured-crest">
+            <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
               <path
-                d="M 32 8 L 52 17 V 34 C 52 46 43 54 32 59 C 21 54 12 46 12 34 V 17 Z"
-                fill="#2a1308"
+                d="M12 2.5 L20 6 V12.5 C20 17.5 16.5 20.5 12 22.5 C7.5 20.5 4 17.5 4 12.5 V6 Z"
+                fill="#241007"
                 stroke="#e6c16e"
-                strokeWidth="3"
+                strokeWidth="1.6"
               />
-              <path
-                d="M 25 31 V 26 C 25 21 39 21 39 26 V 31"
-                fill="none"
-                stroke="#e6c16e"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-              />
-              <rect x="22" y="31" width="20" height="14" rx="2.5" fill="#e6c16e" />
-              <circle cx="32" cy="37" r="2" fill="#2a1308" />
-              <rect x="31" y="38" width="2" height="4" fill="#2a1308" />
+              <circle cx="12" cy="11.5" r="2.2" fill="#e6c16e" />
+              <rect x="11" y="13" width="2" height="4" fill="#e6c16e" />
             </svg>
-
-            <span className="shelf-tome-title">
-              Cyber
-              <br />
-              Chronicles
-            </span>
           </span>
-
-          {/* Antique leather & brass buckle clasp */}
-          <span className="shelf-tome-clasp">
-            <span className="shelf-tome-clasp-pin" />
+        ) : (
+          <span className="shelf-book-ornament">
+            <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
+              {MEDIEVAL_SYMBOLS[symbolKey]}
+            </svg>
           </span>
-        </span>
+        )}
+        <span className="shelf-book-band shelf-book-band--mid" />
+        <span className="shelf-book-band shelf-book-band--bottom" />
       </span>
     </button>
   );

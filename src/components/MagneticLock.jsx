@@ -14,18 +14,8 @@ export function MagneticLock({ lockState, interactive, onUnlock }) {
       ? 'Unsealing...'
       : 'Unlocked';
 
-  return (
-    <button
-      type="button"
-      className={`magnetic-clasp magnetic-clasp--${lockState}`}
-      onClick={onUnlock}
-      disabled={!interactive || !isLocked}
-      aria-label={
-        interactive && isLocked
-          ? 'Unlock antique magnetic clasp on the ancient book'
-          : `Antique clasp status: ${statusText}`
-      }
-    >
+  const content = (
+    <>
       <span className="magnetic-clasp-core" aria-hidden="true">
         {isLocked ? (
           <Lock size={14} />
@@ -36,6 +26,33 @@ export function MagneticLock({ lockState, interactive, onUnlock }) {
         )}
       </span>
       <span className="magnetic-clasp-label">{statusText}</span>
+    </>
+  );
+
+  if (!interactive) {
+    return (
+      <span
+        className={`magnetic-clasp magnetic-clasp--${lockState} magnetic-clasp--static`}
+        aria-hidden="true"
+      >
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={`magnetic-clasp magnetic-clasp--${lockState}`}
+      onClick={onUnlock}
+      disabled={!isLocked}
+      aria-label={
+        isLocked
+          ? 'Unlock antique magnetic clasp on the ancient book'
+          : `Antique clasp status: ${statusText}`
+      }
+    >
+      {content}
     </button>
   );
 }

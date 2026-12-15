@@ -36,7 +36,7 @@ function smoothstep(edge0, edge1, x) {
  *   (zero scroll hijacking, zero idle rAF loops).
  * - Stage 1: Wide library view at entrance
  * - Stage 2: Smooth forward glide along the single long wooden study table
- * - Stage 3: Main Cyber Chronicles book focus with warm golden highlight
+ * - Stage 3: Main Cyber Chronicles book focus in the center bookshelf
  * - Stage 4: Clear "Enter the World of Cyber" interaction
  */
 export function LibraryScene({
@@ -59,27 +59,15 @@ export function LibraryScene({
     const p = clamp01(rawProgress);
     const el = stageViewportRef.current;
     if (el) {
-      // Gentle cinematic curve down the study table toward the center bookshelf
-      const forwardEase = smoothstep(0, 0.62, p);
-      const focusEase = smoothstep(0.55, 1.0, p);
-
-      const camScale = 1 + forwardEase * 0.64 + focusEase * 0.88; // 1.00 -> 2.52
-      // Keep the interactive book at native 1.0x resolution in Stage 4 and scale DOWN in Stages 1-3
-      const bookScale = Math.min(1, 0.39 * camScale);
-      const camTranslateY = forwardEase * -2.1 - focusEase * 1.3;
-      const domeParallaxY = p * -36;
-      const tableForegroundScale = 1 + p * 0.22;
-      const vignetteStrength = 0.12 + smoothstep(0.45, 0.95, p) * 0.42;
-      const bookGlow = 0.24 + smoothstep(0.48, 0.88, p) * 0.76;
+      // Keep library at normal 1.0x viewing scale (zoom removed)
+      const vignetteStrength = 0.12 + smoothstep(0.45, 0.95, p) * 0.24;
 
       el.style.setProperty('--scroll-p', p.toFixed(4));
-      el.style.setProperty('--cam-scale', camScale.toFixed(4));
-      el.style.setProperty('--book-scale', bookScale.toFixed(4));
-      el.style.setProperty('--cam-ty', `${camTranslateY.toFixed(2)}%`);
-      el.style.setProperty('--dome-py', `${domeParallaxY.toFixed(1)}px`);
-      el.style.setProperty('--fg-scale', tableForegroundScale.toFixed(4));
+      el.style.setProperty('--cam-scale', '1');
+      el.style.setProperty('--cam-ty', '0%');
+      el.style.setProperty('--dome-py', '0px');
+      el.style.setProperty('--fg-scale', '1');
       el.style.setProperty('--vignette-opacity', vignetteStrength.toFixed(3));
-      el.style.setProperty('--book-glow', bookGlow.toFixed(3));
     }
 
     const nextStage = computeStageFromProgress(p);
@@ -171,22 +159,34 @@ export function LibraryScene({
   }, []);
 
   const currentStageMeta = SCROLL_STAGES[activeStage - 1] || SCROLL_STAGES[0];
-  const isFocusedStage = activeStage >= 3;
   const isInteractionStage = activeStage === 4;
 
-  const handleShelfBookClick = useCallback(() => {
-    onSelectBook({
-      copyId: 'center-alcove-main-tome',
-      bookId: FEATURED_BOOK_ID,
-      shelfLabel: FEATURED_BOOK.shelfLocation,
-      slotCode: 'Center Alcove',
-    });
-  }, [onSelectBook]);
+  const handleShelfBookClick = useCallback(
+    (book, bayName, originRect) => {
+      onSelectBook(
+        {
+          copyId: book.id,
+          bookId: FEATURED_BOOK_ID,
+          title: book.isFeatured ? FEATURED_BOOK.title : book.title,
+          subtitle: book.isFeatured ? FEATURED_BOOK.subtitle : `Ancient Folio · ${bayName}`,
+          palette: book.palette,
+          symbol: book.symbol,
+          isFeatured: Boolean(book.isFeatured),
+          shelfLabel: bayName,
+          slotCode: bayName,
+        },
+        originRect,
+      );
+    },
+    [onSelectBook],
+  );
 
   const handleStage4Enter = useCallback(() => {
     onEnterFromStage4({
-      copyId: 'center-alcove-main-tome',
+      copyId: FEATURED_BOOK_ID,
       bookId: FEATURED_BOOK_ID,
+      title: FEATURED_BOOK.title,
+      isFeatured: true,
       shelfLabel: FEATURED_BOOK.shelfLocation,
       slotCode: 'Center Alcove',
     });
@@ -257,17 +257,15 @@ export function LibraryScene({
                   ))}
                 </div>
 
-                {/* Warm Focus Vignette (intensifies gently in Stage 3 & 4) */}
-                <div className="rotunda-focus-vignette" aria-hidden="true" />
-              </div>
-
-              {/* Un-upscaled sibling overlay plane locked to (50%, 48%) so the book never blurs */}
-              <div className="rotunda-overlay-plane">
+                {/* Interactive Bookshelf Spines aligned to background shelves */}
                 <Bookshelf
-                  isFocusedStage={isFocusedStage}
-                  isSelected={Boolean(selectedCopyId)}
+                  extractedBookId={isOverlayActive ? selectedCopyId : null}
+                  interactionDisabled={isOverlayActive}
                   onSelectBook={handleShelfBookClick}
                 />
+
+                {/* Warm Focus Vignette (intensifies gently in Stage 3 & 4) */}
+                <div className="rotunda-focus-vignette" aria-hidden="true" />
               </div>
             </div>
 

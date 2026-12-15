@@ -4,6 +4,7 @@
  * worn/burnt yellowish parchment page edges, and an antique magnetic clasp.
  */
 import { FEATURED_BOOK } from '../data/bookMetadata';
+import { SPINE_PALETTES } from '../data/bookshelfLayout';
 import frontLeatherImg from '../assets/book/book-cover-front.jpg';
 import { MagneticLock } from './MagneticLock';
 
@@ -38,9 +39,22 @@ function AntiqueCrestEmblem() {
   );
 }
 
-export function BookCover({ lockState, lockInteractive, onUnlockClasp }) {
+export function BookCover({ bookMeta, lockState, lockInteractive, onUnlockClasp }) {
+  const isFeatured = bookMeta ? Boolean(bookMeta.isFeatured) : true;
+  const palette = (bookMeta?.palette && SPINE_PALETTES[bookMeta.palette]) || SPINE_PALETTES.chestnut;
+  const displayTitle = bookMeta?.title || FEATURED_BOOK.title;
+  const displaySubtitle = bookMeta?.subtitle || FEATURED_BOOK.subtitle;
+
   return (
-    <div className="ancient-tome">
+    <div
+      className={`ancient-tome ${isFeatured ? 'ancient-tome--featured' : ''}`}
+      style={{
+        '--tome-base': palette.base,
+        '--tome-light': palette.light,
+        '--tome-dark': palette.dark,
+        '--tome-trim': palette.trim,
+      }}
+    >
       <div className="tome-page-edges" aria-hidden="true" />
       <div className="tome-page-edges-bottom" aria-hidden="true" />
 
@@ -65,16 +79,20 @@ export function BookCover({ lockState, lockInteractive, onUnlockClasp }) {
         <span className="tome-corner tome-corner--br" aria-hidden="true" />
 
         <div className="tome-cover-inner-frame">
-          <span className="tome-edition-tag">{FEATURED_BOOK.editionLabel}</span>
+          <span className="tome-edition-tag">
+            {isFeatured ? FEATURED_BOOK.editionLabel : 'Medieval Library Archive'}
+          </span>
 
           <AntiqueCrestEmblem />
 
           <div>
-            <h3 className="tome-title">{FEATURED_BOOK.title}</h3>
-            <p className="tome-subtitle">{FEATURED_BOOK.subtitle}</p>
+            <h3 className="tome-title">{displayTitle}</h3>
+            <p className="tome-subtitle">{displaySubtitle}</p>
           </div>
 
-          <span className="tome-cover-footer">Volume I · Guardian Edition</span>
+          <span className="tome-cover-footer">
+            {isFeatured ? 'Volume I · Guardian Edition' : 'Antique Leather Binding'}
+          </span>
         </div>
       </div>
     </div>

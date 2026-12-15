@@ -31,13 +31,12 @@
   --dome-py: 0px;
   --fg-scale: 1;
   --vignette-opacity: 0.14;
-  --book-glow: 0.22;
-  transition: opacity var(--duration-medium) ease, filter var(--duration-medium) ease;
+  --book-glow: 0.04;
+  transition: opacity var(--duration-medium) var(--ease-cinematic);
 }
 
 .library-sticky-viewport--dimmed {
-  opacity: 0.68;
-  filter: blur(0.6px);
+  opacity: 0.48;
 }
 
 /* Top HUD */
@@ -249,222 +248,170 @@
   }
 }
 
-/* Single Special Cyber Chronicles Book mounted in the Center Bookshelf Alcove
-   Native Stage-4 pixel size (210x264), scaled DOWN in earlier stages so it stays 100% sharp */
-.center-shelf-mount {
+/* Interactive Bookshelf Overlay Layer (inside .rotunda-scene-plane so it zooms & pans in lockstep) */
+.bookshelf-overlay-layer {
   position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 210px;
-  height: 264px;
-  transform: translate(-50%, -50%) scale(var(--book-scale));
-  transform-origin: center center;
-  pointer-events: auto;
-  z-index: 8;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
-.shelf-cyber-tome {
+.shelf-bay-row {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.4%;
+  padding: 0 0.35%;
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.shelf-bay-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2%;
+  height: 6%;
+  background: linear-gradient(180deg, rgba(10, 5, 2, 0.72), transparent);
+  pointer-events: none;
+}
+
+.shelf-book-btn {
   position: relative;
-  width: 100%;
-  height: 100%;
+  flex: var(--book-flex, 1) 1 0;
+  height: var(--book-height, 92%);
+  min-width: 0;
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 10px;
-  display: block;
-  transition: transform var(--duration-fast) ease;
-}
-
-.shelf-cyber-tome:hover,
-.shelf-cyber-tome:focus-visible {
-  transform: scale(1.04);
-}
-
-.shelf-tome-halo {
-  position: absolute;
-  inset: -26%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 215, 118, 0.88) 0%,
-    rgba(245, 178, 66, 0.42) 45%,
-    transparent 72%
-  );
-  opacity: var(--book-glow);
-  pointer-events: none;
-  filter: blur(12px);
-}
-
-.shelf-tome-physical {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.82));
-}
-
-.shelf-tome-pages {
-  position: absolute;
-  right: -11px;
-  top: 9px;
-  bottom: 9px;
-  width: 18px;
-  border-radius: 0 5px 5px 0;
-  background: repeating-linear-gradient(
-    180deg,
-    #f3e4c2 0px,
-    #dec496 3px,
-    #633f21 4px,
-    #f3e4c2 7px
-  );
-  border-top: 2px solid #351f0e;
-  border-bottom: 2px solid #351f0e;
-  border-right: 2px solid #4a2e16;
-  box-shadow: inset -4px 0 6px rgba(36, 22, 14, 0.65);
-}
-
-.shelf-tome-pages-bottom {
-  position: absolute;
-  left: 12px;
-  right: -7px;
-  bottom: -8px;
-  height: 11px;
-  border-radius: 0 0 6px 4px;
-  background: linear-gradient(180deg, #dec496, #59361a 78%, #261409);
-  border-bottom: 1.5px solid #160b05;
-}
-
-.shelf-tome-cover {
-  position: relative;
-  overflow: hidden;
+  pointer-events: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 14px 14px 14px 24px;
-  border-radius: 6px 12px 12px 6px;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(122, 68, 36, 0.34), transparent 52%),
-    radial-gradient(circle at 75% 78%, rgba(82, 24, 18, 0.28), transparent 55%),
-    linear-gradient(145deg, #562b18 0%, #34180c 52%, #1b0b05 100%);
-  border: 2px solid #c99c43;
-  box-shadow:
-    inset 14px 0 20px rgba(0, 0, 0, 0.68),
-    inset 0 0 26px rgba(0, 0, 0, 0.65);
+  align-items: stretch;
+  transform-origin: center bottom;
+  transition:
+    transform 240ms var(--ease-cinematic),
+    filter 240ms var(--ease-cinematic);
 }
 
-.shelf-tome-leather-tex {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.24;
-  mix-blend-mode: luminosity;
-  pointer-events: none;
-}
-
-.shelf-tome-spine {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 16px;
-  border-radius: 6px 0 0 6px;
-  background: linear-gradient(90deg, #120804, #3a1d11 55%, #190b05);
-  border-right: 1px solid rgba(230, 193, 110, 0.32);
-}
-
-.shelf-tome-gold-frame {
+.shelf-book-spine {
   position: relative;
-  z-index: 2;
   width: 100%;
   height: 100%;
-  border: 1.5px solid rgba(230, 193, 110, 0.78);
-  border-radius: 5px;
+  border-radius: 2px 2px 1px 1px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(255, 232, 188, 0.14) 24%,
+      transparent 52%,
+      rgba(0, 0, 0, 0.5) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--spine-light, #5c351d) 0%,
+      var(--spine-base, #3d2212) 55%,
+      var(--spine-dark, #1e0f07) 100%
+    );
+  border-top: 1px solid rgba(255, 224, 164, 0.18);
+  border-left: 1px solid rgba(255, 224, 164, 0.12);
+  border-right: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.35),
+    1px 2px 4px rgba(0, 0, 0, 0.58);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px;
+  justify-content: space-between;
+  padding: 12% 10%;
   overflow: hidden;
+  transition:
+    border-color 220ms var(--ease-cinematic),
+    box-shadow 220ms var(--ease-cinematic);
 }
 
-.shelf-corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: #e6c16e;
-  border-style: solid;
-  pointer-events: none;
+.shelf-book-band {
+  width: 100%;
+  height: 4.5%;
+  min-height: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--spine-trim, #c79b4b) 35%, var(--spine-trim, #c79b4b) 65%, transparent);
+  opacity: 0.72;
 }
 
-.shelf-corner--tl {
-  top: 4px;
-  left: 4px;
-  border-width: 2px 0 0 2px;
+.shelf-book-label-plate {
+  width: 72%;
+  height: 22%;
+  border-radius: 1px;
+  background: rgba(20, 10, 4, 0.42);
+  border-top: 1px solid rgba(230, 193, 110, 0.38);
+  border-bottom: 1px solid rgba(230, 193, 110, 0.38);
 }
 
-.shelf-corner--tr {
-  top: 4px;
-  right: 4px;
-  border-width: 2px 2px 0 0;
+/* Distinctive Antique Design for the Cyber Chronicles Book (blends naturally on shelf) */
+.shelf-book-btn--featured .shelf-book-spine {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.38) 0%,
+      rgba(245, 206, 128, 0.2) 26%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.52) 100%
+    ),
+    linear-gradient(165deg, #5b2e19 0%, #36190d 55%, #190a04 100%);
+  border: 1px solid rgba(230, 193, 110, 0.72);
+  box-shadow:
+    inset 0 0 6px rgba(230, 193, 110, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.72);
 }
 
-.shelf-corner--bl {
-  bottom: 4px;
-  left: 4px;
-  border-width: 0 0 2px 2px;
+.shelf-book-btn--featured .shelf-book-band {
+  background: linear-gradient(90deg, #8c6323, #f2cf7e, #8c6323);
+  opacity: 0.95;
 }
 
-.shelf-corner--br {
-  bottom: 4px;
-  right: 4px;
-  border-width: 0 2px 2px 0;
-}
-
-.shelf-tome-crest {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
-}
-
-.shelf-tome-title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.12;
-  text-align: center;
-  color: #f4d486;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
-  letter-spacing: 0.03em;
-}
-
-.shelf-tome-clasp {
-  position: absolute;
-  right: -14px;
-  top: 43%;
-  width: 26px;
-  height: 32px;
-  border-radius: 4px;
-  background: linear-gradient(145deg, #c99b43, #6b491c);
-  border: 1.5px solid #f0d082;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75);
+.shelf-book-featured-crest {
+  width: 74%;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
 }
 
-.shelf-tome-clasp-pin {
-  width: 7px;
-  height: 12px;
-  border-radius: 3px;
-  background: #281408;
-  border: 1px solid #e6c16e;
+.shelf-book-ornament {
+  width: 64%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--spine-trim, #cfa454);
+  opacity: 0.78;
+}
+
+/* Subtle Physical Hover & Selection Responses (no zoom/scale on hover) */
+.shelf-book-btn {
+  transform: rotate(var(--book-tilt, 0deg));
+}
+
+.shelf-book-btn:hover:not(:disabled),
+.shelf-book-btn:focus-visible:not(:disabled) {
+  z-index: 6;
+  transform: translate3d(0, -8%, 0) rotate(var(--book-tilt, 0deg));
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.8));
+}
+
+.shelf-book-btn:hover:not(:disabled) .shelf-book-spine,
+.shelf-book-btn:focus-visible:not(:disabled) .shelf-book-spine {
+  border-color: #f6d584;
+  box-shadow:
+    inset 0 0 10px rgba(246, 213, 132, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.82);
+}
+
+.shelf-book-btn--extracted {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Stage 4: Clear "Enter the World of Cyber" CTA Dock */
@@ -669,44 +616,6 @@
     overflow: hidden;
     border: 1.5px solid rgba(230, 193, 110, 0.35);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
-  }
-
-  .center-shelf-mount {
-    width: 108px;
-    height: 136px;
-  }
-
-  .shelf-tome-cover {
-    padding: 8px 8px 8px 13px;
-  }
-
-  .shelf-tome-spine {
-    width: 9px;
-  }
-
-  .shelf-tome-gold-frame {
-    gap: 4px;
-    padding: 6px;
-  }
-
-  .shelf-tome-crest {
-    width: 28px;
-    height: 28px;
-  }
-
-  .shelf-tome-title {
-    font-size: 10px;
-  }
-
-  .shelf-tome-clasp {
-    width: 14px;
-    height: 18px;
-    right: -8px;
-  }
-
-  .shelf-tome-clasp-pin {
-    width: 4px;
-    height: 7px;
   }
 
   .stage4-cta-dock {
