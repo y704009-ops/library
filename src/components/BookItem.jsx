@@ -40,7 +40,15 @@ const SYMBOL_KEYS = Object.keys(MEDIEVAL_SYMBOLS);
  * Each book has its own balanced palette, symbol ornament, and proportions,
  * while Cyber Chronicles has its own distinctive embossed gold-and-leather cover.
  */
-export function BookItem({ book, bayName, isExtracted, isDisabled, onSelectBook }) {
+export function BookItem({
+  book,
+  bayName,
+  isExtracted,
+  isDisabled,
+  isShuffling = false,
+  flyOffset = { x1: 0, y1: 0, r1: 0, x2: 0, y2: 0, r2: 0, delayMs: 0, durationMs: 2400 },
+  onSelectBook,
+}) {
   const palette = SPINE_PALETTES[book.palette] || SPINE_PALETTES.umber;
   const isFeatured = Boolean(book.isFeatured);
   const symbolKey =
@@ -51,7 +59,7 @@ export function BookItem({ book, bayName, isExtracted, isDisabled, onSelectBook 
       type="button"
       className={`shelf-book-btn ${isFeatured ? 'shelf-book-btn--featured' : ''} ${
         isExtracted ? 'shelf-book-btn--extracted' : ''
-      }`}
+      } ${isShuffling ? 'shelf-book-btn--winged' : ''}`}
       style={{
         '--spine-base': palette.base,
         '--spine-light': palette.light,
@@ -60,6 +68,14 @@ export function BookItem({ book, bayName, isExtracted, isDisabled, onSelectBook 
         '--book-flex': book.widthRatio || 1,
         '--book-height': `${Math.round((book.heightRatio || 0.92) * 100)}%`,
         '--book-tilt': `${book.tiltDeg || 0}deg`,
+        '--roam-x1': `${flyOffset.x1}px`,
+        '--roam-y1': `${flyOffset.y1}px`,
+        '--roam-r1': `${flyOffset.r1}deg`,
+        '--roam-x2': `${flyOffset.x2}px`,
+        '--roam-y2': `${flyOffset.y2}px`,
+        '--roam-r2': `${flyOffset.r2}deg`,
+        '--roam-delay': `${flyOffset.delayMs}ms`,
+        '--roam-duration': `${flyOffset.durationMs}ms`,
       }}
       onClick={(event) => {
         if (isDisabled || isExtracted) return;

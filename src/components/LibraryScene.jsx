@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Library } from 'lucide-react';
-import libraryRotundaImg from '../assets/library/library-rotunda.jpg';
-import { FEATURED_BOOK, FEATURED_BOOK_ID, SCROLL_STAGES } from '../data/bookMetadata';
+import { Moon, Sun, Sunset } from 'lucide-react';
+import libraryRotundaImg from '../assets/library/medieval-library-bg.jpg';
+import { FEATURED_BOOK, FEATURED_BOOK_ID } from '../data/bookMetadata';
 import { Bookshelf } from './Bookshelf';
+import { KageThreeLayer } from './KageThreeLayer';
+import { LibraryLights } from './LibraryLights';
+import { LibraryWindows } from './LibraryWindows';
+import { MedievalClock } from './MedievalClock';
 import { SoundToggle } from './SoundToggle';
+import { playUiTone } from '../utils/soundEffects';
+
+const TIME_MODES = ['day', 'dusk', 'night'];
 
 const GOLDEN_DUST_MOTES = [
   { id: 1, top: '20%', left: '34%', size: 5, dx: '12px', dy: '-20px', duration: '9s', delay: '0s' },
@@ -13,13 +20,6 @@ const GOLDEN_DUST_MOTES = [
   { id: 5, top: '34%', left: '50%', size: 4, dx: '10px', dy: '-14px', duration: '12s', delay: '2.1s' },
   { id: 6, top: '54%', left: '41%', size: 4, dx: '-12px', dy: '-18px', duration: '9.5s', delay: '0.8s' },
 ];
-
-function computeStageFromProgress(p) {
-  if (p >= 0.82) return 4;
-  if (p >= 0.54) return 3;
-  if (p >= 0.2) return 2;
-  return 1;
-}
 
 function clamp01(value) {
   return Math.min(1, Math.max(0, value));
@@ -43,7 +43,6 @@ export function LibraryScene({
   isOverlayActive,
   selectedCopyId,
   onSelectBook,
-  onEnterFromStage4,
   soundEnabled,
   onToggleSound,
 }) {
@@ -53,7 +52,63 @@ export function LibraryScene({
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
 
-  const [activeStage, setActiveStage] = useState(1);
+  const [timeOfDay, setTimeOfDay] = useState('day');
+  const [openWindows, setOpenWindows] = useState(() => new Set());
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [isShuffling, setIsShuffling] = useState(false);
+
+  const windActive = openWindows.size > 0;
+  const isOverlayActiveRef = useRef(isOverlayActive);
+
+  useEffect(() => {
+    isOverlayActiveRef.current = isOverlayActive;
+  }, [isOverlayActive]);
+
+  const handleClockRevolution = useCallback(() => {
+    // If user has opened or is reading a book, skip magical shuffle while clock keeps running
+    if (isOverlayActiveRef.current) return;
+    setIsShuffling(true);
+    setShuffleSeed((prev) => prev + 1);
+    playUiTone(soundEnabled, 'select');
+    window.setTimeout(() => {
+      setIsShuffling(false);
+    }, 4200);
+  }, [soundEnabled]);
+
+  const cycleTimeOfDay = useCallback(() => {
+    setTimeOfDay((prev) => {
+      const idx = TIME_MODES.indexOf(prev);
+      return TIME_MODES[(idx + 1) % TIME_MODES.length];
+    });
+    playUiTone(soundEnabled, 'select');
+  }, [soundEnabled]);
+
+  // Automatically cycle Day -> Dusk -> Night every 5 minutes
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setTimeOfDay((prev) => {
+        const idx = TIME_MODES.indexOf(prev);
+        return TIME_MODES[(idx + 1) % TIME_MODES.length];
+      });
+    }, 5 * 60 * 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const handleToggleWindow = useCallback(
+    (windowId) => {
+      setOpenWindows((prev) => {
+        const next = new Set(prev);
+        if (next.has(windowId)) {
+          next.delete(windowId);
+        } else {
+          next.add(windowId);
+        }
+        return next;
+      });
+      playUiTone(soundEnabled, 'turn');
+    },
+    [soundEnabled],
+  );
 
   const applyScrollTransforms = useCallback((rawProgress) => {
     const p = clamp01(rawProgress);
@@ -69,9 +124,6 @@ export function LibraryScene({
       el.style.setProperty('--fg-scale', '1');
       el.style.setProperty('--vignette-opacity', vignetteStrength.toFixed(3));
     }
-
-    const nextStage = computeStageFromProgress(p);
-    setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
   }, []);
 
   useEffect(() => {
@@ -141,26 +193,6 @@ export function LibraryScene({
     };
   }, [applyScrollTransforms, isOverlayActive]);
 
-  const scrollToStage = useCallback((targetProgress) => {
-    const track = scrollTrackRef.current;
-    if (!track) return;
-    const maxScrollable = Math.max(0, track.offsetHeight - window.innerHeight);
-    const trackTop = track.getBoundingClientRect().top + window.scrollY;
-    const targetY = trackTop + maxScrollable * targetProgress;
-
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    window.scrollTo({
-      top: targetY,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  }, []);
-
-  const currentStageMeta = SCROLL_STAGES[activeStage - 1] || SCROLL_STAGES[0];
-  const isInteractionStage = activeStage === 4;
-
   const handleShelfBookClick = useCallback(
     (book, bayName, originRect) => {
       onSelectBook(
@@ -181,17 +213,6 @@ export function LibraryScene({
     [onSelectBook],
   );
 
-  const handleStage4Enter = useCallback(() => {
-    onEnterFromStage4({
-      copyId: FEATURED_BOOK_ID,
-      bookId: FEATURED_BOOK_ID,
-      title: FEATURED_BOOK.title,
-      isFeatured: true,
-      shelfLabel: FEATURED_BOOK.shelfLocation,
-      slotCode: 'Center Alcove',
-    });
-  }, [onEnterFromStage4]);
-
   return (
     <div className="library-scene">
       <a className="skip-link" href="#main-reading-area">
@@ -203,23 +224,30 @@ export function LibraryScene({
         <div
           ref={stageViewportRef}
           id="main-reading-area"
-          className={`library-sticky-viewport ${
+          className={`library-sticky-viewport library-sticky-viewport--${timeOfDay} ${
             isOverlayActive ? 'library-sticky-viewport--dimmed' : ''
           }`}
         >
-          {/* Minimal Antique Top Header */}
+          {/* Minimal Antique Top Header (controls only) */}
           <header className="library-hud">
-            <div className="library-brand">
-              <span className="library-brand-badge" aria-hidden="true">
-                <Library size={16} />
-              </span>
-              <div>
-                <p className="library-brand-title">{FEATURED_BOOK.title}</p>
-                <span className="library-brand-sub">{FEATURED_BOOK.subtitle}</span>
-              </div>
-            </div>
-
             <div className="library-hud-controls">
+              <button
+                type="button"
+                className="sound-toggle-btn time-cycle-btn"
+                onClick={cycleTimeOfDay}
+                aria-label={`Time of day: ${timeOfDay}. Click to switch.`}
+                title={`Switch time of day (currently ${timeOfDay})`}
+              >
+                {timeOfDay === 'day' ? (
+                  <Sun size={15} aria-hidden="true" />
+                ) : timeOfDay === 'dusk' ? (
+                  <Sunset size={15} aria-hidden="true" />
+                ) : (
+                  <Moon size={15} aria-hidden="true" />
+                )}
+                <span style={{ textTransform: 'capitalize' }}>{timeOfDay}</span>
+              </button>
+
               <SoundToggle soundEnabled={soundEnabled} onToggle={onToggleSound} />
             </div>
           </header>
@@ -257,10 +285,32 @@ export function LibraryScene({
                   ))}
                 </div>
 
+                {/* Stone-matched patch concealing the baked-in lower chandelier */}
+                <div className="lower-chandelier-cover" aria-hidden="true" />
+
+                {/* Medieval Magical Working Wall Clock (replaces back chandelier) */}
+                <MedievalClock
+                  timeOfDay={timeOfDay}
+                  onRevolution={handleClockRevolution}
+                  onClockClick={handleClockRevolution}
+                />
+
+                {/* Interactive Arched Windows (3D casement + live Day/Dusk/Night sky) */}
+                <LibraryWindows
+                  timeOfDay={timeOfDay}
+                  openWindows={openWindows}
+                  onToggleWindow={handleToggleWindow}
+                />
+
+                {/* Interactive Library Lights (chandeliers, sconces, table lamps) */}
+                <LibraryLights soundEnabled={soundEnabled} windActive={windActive} />
+
                 {/* Interactive Bookshelf Spines aligned to background shelves */}
                 <Bookshelf
                   extractedBookId={isOverlayActive ? selectedCopyId : null}
                   interactionDisabled={isOverlayActive}
+                  shuffleSeed={shuffleSeed}
+                  isShuffling={isShuffling}
                   onSelectBook={handleShelfBookClick}
                 />
 
@@ -271,65 +321,14 @@ export function LibraryScene({
 
             {/* Foreground Parallax Depth Vignette along Bottom Study Table Edge */}
             <div className="rotunda-foreground-parallax" aria-hidden="true" />
+
+            {/* Kage-style Three.js 3D WebGL Atmospheric Layer */}
+            <KageThreeLayer
+              isOverlayActive={isOverlayActive}
+              windActive={windActive}
+              timeOfDay={timeOfDay}
+            />
           </main>
-
-          {/* Stage 4 Interactive CTA Overlay (appears when scrolled to Stage 4) */}
-          {isInteractionStage && !isOverlayActive ? (
-            <div className="stage4-cta-dock" role="region" aria-label="Enter the World of Cyber">
-              <button
-                type="button"
-                className="stage4-enter-btn"
-                onClick={handleStage4Enter}
-              >
-                <span>{FEATURED_BOOK.ctaLabel}</span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </div>
-          ) : null}
-
-          {/* Minimal Bottom Scroll Progress & Keyboard-Accessible Stage Controls */}
-          <footer className="library-scroll-hud">
-            <div className="scroll-progress-rail" aria-hidden="true">
-              <div className="scroll-progress-fill" />
-            </div>
-
-            <div className="library-hud-bottom-row">
-              <div className="stage-caption-pill" role="status" aria-live="polite">
-                <span className="stage-number-tag">Stage {activeStage} / 4</span>
-                <span className="stage-caption-text">{currentStageMeta.caption}</span>
-              </div>
-
-              <nav className="stage-pills-nav" aria-label="Library camera stages">
-                {SCROLL_STAGES.map((stage) => (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    className={`stage-pill-btn ${
-                      activeStage === stage.id ? 'stage-pill-btn--active' : ''
-                    }`}
-                    onClick={() => scrollToStage(stage.targetProgress)}
-                    aria-current={activeStage === stage.id ? 'step' : undefined}
-                  >
-                    <span>
-                      {stage.id}. {stage.label}
-                    </span>
-                  </button>
-                ))}
-              </nav>
-
-              {activeStage === 1 ? (
-                <button
-                  type="button"
-                  className="scroll-cue-btn"
-                  onClick={() => scrollToStage(SCROLL_STAGES[1].targetProgress)}
-                  aria-label="Scroll forward along the study table"
-                >
-                  <span>Scroll to Explore</span>
-                  <ChevronDown size={15} aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
-          </footer>
         </div>
       </div>
     </div>

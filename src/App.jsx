@@ -17,7 +17,8 @@ function prefersReducedMotion() {
 
 /**
  * State Machine:
- * 'onShelf' -> 'extracting' -> 'centered' -> 'returning' -> 'onShelf'
+ * 'onShelf' -> 'extracting' -> 'centered' -> 'opening' -> 'open'
+ *   -> 'closing' -> 'centered' -> 'returning' -> 'onShelf'
  * Preserves existing reader states:
  *   'reading' (Pages 1–15) -> 'closingBook' -> 'backCover' -> 'returningToShelf' -> 'onShelf'
  */
@@ -96,34 +97,36 @@ export function App() {
   );
 
   const handleCenteredBookClick = useCallback(() => {
-    // Only allow opening PIN interface once the book has settled in the center
     if (appState !== 'centered') return;
-    playUiTone(soundEnabled, 'select');
-    setAppState('unlocking');
+    playUiTone(soundEnabled, 'unlock');
+
+    if (prefersReducedMotion()) {
+      setAppState('open');
+      return;
+    }
+
+    setAppState('opening');
+    transitionTimerRef.current = setTimeout(() => {
+      transitionTimerRef.current = null;
+      setAppState('open');
+    }, 1000);
   }, [appState, soundEnabled]);
 
-  const handleBackToCentered = useCallback(() => {
-    if (appState !== 'unlocking') return;
+  const handleCloseOpenBook = useCallback(() => {
+    if (appState !== 'open') return;
     playUiTone(soundEnabled, 'turn');
-    setAppState('centered');
-  }, [appState, soundEnabled]);
 
-  /**
-   * Placeholder PIN validation hook ready for future authentication integration.
-   * Intentionally does not hardcode a PIN or perform real authentication.
-   */
-  const handleValidatePin = useCallback(
-    async (pin) => {
-      playUiTone(soundEnabled, 'select');
-      return {
-        status: 'pending_integration',
-        pinLength: pin.length,
-        message:
-          'Seal code received. Authentication validation is ready for future integration.',
-      };
-    },
-    [soundEnabled],
-  );
+    if (prefersReducedMotion()) {
+      setAppState('centered');
+      return;
+    }
+
+    setAppState('closing');
+    transitionTimerRef.current = setTimeout(() => {
+      transitionTimerRef.current = null;
+      setAppState('centered');
+    }, 900);
+  }, [appState, soundEnabled]);
 
   const handlePreviousPage = useCallback(() => {
     setComicPageIndex((prev) => {
@@ -185,7 +188,13 @@ export function App() {
   }, [appState, soundEnabled]);
 
   const handleReturnToShelf = useCallback(() => {
-    if (appState === 'onShelf' || appState === 'extracting' || appState === 'returning') {
+    if (
+      appState === 'onShelf' ||
+      appState === 'extracting' ||
+      appState === 'opening' ||
+      appState === 'closing' ||
+      appState === 'returning'
+    ) {
       return;
     }
     clearPendingTimer();
@@ -244,7 +253,9 @@ export function App() {
     isOverlayActive &&
     (appState === 'extracting' ||
       appState === 'centered' ||
-      appState === 'unlocking' ||
+      appState === 'opening' ||
+      appState === 'open' ||
+      appState === 'closing' ||
       appState === 'returning');
   const isReaderOverlay =
     isOverlayActive && (appState === 'reading' || appState === 'closingBook');
@@ -268,8 +279,7 @@ export function App() {
           selectedCopy={selectedCopy}
           originRect={bookOriginRect}
           onCenteredBookClick={handleCenteredBookClick}
-          onBackToCentered={handleBackToCentered}
-          onValidatePin={handleValidatePin}
+          onCloseOpenBook={handleCloseOpenBook}
           onReturnToShelf={handleReturnToShelf}
         />
       ) : null}

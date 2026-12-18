@@ -45,7 +45,7 @@
   z-index: var(--z-hud);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   padding: 12px 24px;
   pointer-events: none;
@@ -191,7 +191,15 @@
   will-change: transform;
 }
 
-/* Parallax Layer: Foreground Table Depth Framing */
+/* Kage-style Three.js 3D WebGL Atmospheric Layer */
+.kage-three-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Foreground Parallax Depth Framing */
 .rotunda-foreground-parallax {
   position: absolute;
   inset: 0;
@@ -248,12 +256,375 @@
   }
 }
 
+/* Sandstone wall cover concealing the baked-in lower chandelier */
+.lower-chandelier-cover {
+  position: absolute;
+  left: 55.6%;
+  top: 30.2%;
+  width: 14.5%;
+  height: 18%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(116, 102, 76, 0.96) 0%,
+    rgba(104, 90, 66, 0.92) 48%,
+    rgba(92, 78, 56, 0.65) 70%,
+    transparent 88%
+  );
+  filter: blur(4px);
+}
+
+/* Medieval Magical Wall Clock (clickable to reshuffle books) */
+.medieval-wall-clock {
+  position: absolute;
+  left: 55.6%;
+  top: 29.2%;
+  width: 8.6%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 240ms var(--ease-cinematic), filter 240ms var(--ease-cinematic);
+}
+
+.medieval-wall-clock:hover,
+.medieval-wall-clock:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: drop-shadow(0 6px 16px rgba(245, 198, 108, 0.4));
+}
+
+.medieval-clock-rune-ring {
+  transform-origin: 60px 60px;
+  animation: rune-spin 28s linear infinite;
+}
+
+@keyframes rune-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Day / Dusk / Night Atmospheric Shifts */
+.library-sticky-viewport--dusk .library-ambient-dim {
+  background: rgba(28, 12, 4, 0.36);
+}
+
+.library-sticky-viewport--dusk .rotunda-dome-rays {
+  background: radial-gradient(
+    ellipse 64% 72% at 50% 10%,
+    rgba(245, 168, 86, 0.28) 0%,
+    rgba(210, 118, 48, 0.1) 48%,
+    transparent 78%
+  );
+}
+
+.library-sticky-viewport--night .library-ambient-dim {
+  background: rgba(6, 10, 22, 0.56);
+}
+
+.library-sticky-viewport--night .rotunda-dome-rays {
+  background: radial-gradient(
+    ellipse 64% 72% at 50% 10%,
+    rgba(138, 174, 232, 0.22) 0%,
+    rgba(88, 122, 184, 0.08) 48%,
+    transparent 78%
+  );
+}
+
+.library-sticky-viewport--night .library-light-pool {
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 128, 0.52) 0%,
+    rgba(245, 176, 68, 0.24) 44%,
+    transparent 74%
+  );
+}
+
+/* Interactive Arched Gothic Windows */
+.library-windows-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.library-window-btn {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 600px;
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.library-window-btn:hover .window-casement-pane,
+.library-window-btn:focus-visible .window-casement-pane {
+  box-shadow: inset 0 0 12px rgba(230, 193, 110, 0.35);
+}
+
+.window-sky-backdrop {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    50% 0%,
+    72% 7%,
+    89% 19%,
+    97% 34%,
+    100% 50%,
+    100% 100%,
+    0% 100%,
+    0% 50%,
+    3% 34%,
+    11% 19%,
+    28% 7%
+  );
+  opacity: 0;
+  transition: opacity 420ms var(--ease-cinematic);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.library-window-btn--open .window-sky-backdrop {
+  opacity: 1;
+}
+
+.window-sky-backdrop--day {
+  background: linear-gradient(180deg, #8ec5f0 0%, #cbe6fa 55%, #f7ebd2 100%);
+}
+
+.window-sky-backdrop--dusk {
+  background: linear-gradient(180deg, #3c264a 0%, #9b4d3f 52%, #e89b52 100%);
+}
+
+.window-sky-backdrop--night {
+  background: radial-gradient(circle at 65% 28%, rgba(230, 240, 255, 0.85) 0%, transparent 18%),
+    linear-gradient(180deg, #070c1a 0%, #101d38 65%, #1c2c4a 100%);
+}
+
+.window-sky-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 22% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 54% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 46%, #e6f0ff, transparent),
+    radial-gradient(1px 1px at 36% 62%, #fff, transparent);
+}
+
+.window-casement-hinge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 620ms var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.library-window-btn--open .window-casement-hinge {
+  transform: rotateY(-68deg);
+}
+
+.window-casement-pane {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    50% 0%,
+    72% 7%,
+    89% 19%,
+    97% 34%,
+    100% 50%,
+    100% 100%,
+    0% 100%,
+    0% 50%,
+    3% 34%,
+    11% 19%,
+    28% 7%
+  );
+  background: rgba(255, 244, 214, 0.06);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 220ms ease;
+}
+
+/* Wind Candle Flicker & Upper Chandelier Swing */
+.library-lights-layer--wind .library-light-pool:not(.library-light-pool--off) {
+  animation: candle-wind-flicker 1.9s ease-in-out infinite alternate;
+}
+
+.library-light-pool--swing,
+.library-light-btn--swing {
+  transform-origin: 50% -20%;
+  animation: chandelier-swing 2.6s ease-in-out infinite !important;
+}
+
+@keyframes chandelier-swing {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(7deg);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+}
+
+@keyframes candle-wind-flicker {
+  0% {
+    opacity: 0.84;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(0.99);
+  }
+}
+
+/* Interactive Library Lights (Chandeliers, Sconces, Table Lamps) */
+.library-lights-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.library-ambient-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 5, 3, 0.28);
+  pointer-events: none;
+}
+
+.library-light-pool {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 152, 0.36) 0%,
+    rgba(245, 189, 88, 0.16) 42%,
+    transparent 72%
+  );
+  opacity: 1;
+  transition: opacity 380ms var(--ease-cinematic);
+}
+
+.library-light-pool--off {
+  opacity: 0;
+}
+
+.library-light-btn {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  transition:
+    backdrop-filter 340ms var(--ease-cinematic),
+    transform 220ms var(--ease-cinematic);
+}
+
+.library-light-btn--on:hover,
+.library-light-btn--on:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.library-light-btn--off {
+  backdrop-filter: brightness(0.76) saturate(0.82);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+}
+
+.library-light-btn--off:hover,
+.library-light-btn--off:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  backdrop-filter: brightness(0.65) saturate(0.8);
+}
+
 /* Interactive Bookshelf Overlay Layer (inside .rotunda-scene-plane so it zooms & pans in lockstep) */
 .bookshelf-overlay-layer {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
+  transition: filter 420ms var(--ease-cinematic);
+}
+
+.bookshelf-overlay-layer--shuffling .shelf-book-btn {
+  z-index: 12;
+  animation: book-wing-fly var(--roam-duration, 2400ms) var(--ease-cinematic)
+    var(--roam-delay, 0ms) both;
+}
+
+.bookshelf-overlay-layer--shuffling .shelf-book-btn .shelf-book-spine {
+  box-shadow:
+    0 0 14px rgba(245, 198, 108, 0.72),
+    0 0 28px rgba(245, 189, 88, 0.35),
+    inset 0 0 10px rgba(255, 232, 175, 0.45);
+  border-color: rgba(248, 218, 139, 0.9);
+}
+
+.bookshelf-overlay-layer--shuffling .shelf-book-btn::after {
+  content: '';
+  position: absolute;
+  inset: -18% -35%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 168, 0.42) 0%,
+    rgba(245, 189, 88, 0.16) 45%,
+    transparent 72%
+  );
+  filter: blur(4px);
+}
+
+@keyframes book-wing-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--book-tilt, 0deg)) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(var(--roam-x1, 120px), var(--roam-y1, -110px), 0)
+      rotate(var(--roam-r1, 18deg)) scale(1.22);
+    filter: drop-shadow(0 12px 18px rgba(245, 198, 108, 0.55));
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(var(--roam-x2, -140px), var(--roam-y2, -80px), 0)
+      rotate(var(--roam-r2, -16deg)) scale(1.16);
+    filter: drop-shadow(0 10px 16px rgba(245, 198, 108, 0.45));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--book-tilt, 0deg)) scale(1);
+  }
 }
 
 .shelf-bay-row {
