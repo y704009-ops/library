@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tg-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e0000"/>
+    </linearGradient>
+    <linearGradient id="tg-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#c68400"/>
+    </linearGradient>
+    <radialGradient id="tg-holo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#80d8ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0091ea" stop-opacity="0.15"/>
+    </radialGradient>
+  </defs>
+  <path d="M210 310 L195 465 L235 465 L248 330 Z" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <path d="M302 310 L317 465 L277 465 L264 330 Z" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <rect x="192" y="445" width="46" height="24" rx="6" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <rect x="274" y="445" width="46" height="24" rx="6" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <path d="M185 165 L327 165 L302 315 L210 315 Z" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <path d="M215 175 L297 175 L282 265 L230 265 Z" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <circle cx="256" cy="215" r="20" fill="#e1f5fe" stroke="#00b0ff" stroke-width="5"/>
+  <circle cx="256" cy="215" r="9" fill="#00e5ff"/>
+  <path d="M185 170 L132 250 L158 268 L205 205 Z" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <path d="M327 170 L392 225 L376 250 L307 205 Z" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <circle cx="142" cy="264" r="16" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <circle cx="388" cy="238" r="16" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <rect x="220" y="78" width="72" height="82" rx="28" fill="url(#tg-red)" stroke="#3e0000" stroke-width="4"/>
+  <path d="M230 98 L282 98 L278 148 L234 148 Z" fill="url(#tg-gold)" stroke="#3e0000" stroke-width="3"/>
+  <rect x="237" y="114" width="15" height="7" rx="3" fill="#80d8ff"/>
+  <rect x="260" y="114" width="15" height="7" rx="3" fill="#80d8ff"/>
+  <circle cx="415" cy="195" r="48" fill="url(#tg-holo)" stroke="#40c4ff" stroke-width="3" stroke-dasharray="8 5"/>
+  <path d="M415 168 L438 178 V196 C438 210 427 219 415 224 C403 219 392 210 392 196 V178 Z" fill="none" stroke="#e1f5fe" stroke-width="3"/>
+  <circle cx="415" cy="195" r="5" fill="#e1f5fe"/>
+</svg>

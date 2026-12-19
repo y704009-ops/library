@@ -1,83 +1,132 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, BookX, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import {
+  BookOpen,
+  BookX,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Pin,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { FEATURED_BOOK } from '../data/bookMetadata';
-import { STORY_PAGES } from '../data/chapters';
+import { BOOK_SPREADS } from '../data/chapters';
 import { BookCover } from './BookCover';
-import { CharacterPortrait } from './CharacterPortrait';
 
-function CharacterCutout({ character }) {
-  if (!character) return null;
+function OrnateCornerFiligree() {
   return (
-    <div
-      className="spread-character-cutout"
-      style={{ '--char-bg': character.color }}
-      title={`${character.name} (${character.universe})`}
-    >
-      <CharacterPortrait name={character.name} color={character.color} />
-      <span className="spread-char-name">{character.name}</span>
-      <span className="spread-char-universe">{character.universe}</span>
+    <div className="spread-ornate-border" aria-hidden="true">
+      <svg className="ornate-corner ornate-corner--tl" viewBox="0 0 40 40">
+        <path d="M2 36 V8 Q2 2 8 2 H36 M6 22 Q10 10 22 6" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="8" cy="8" r="2.2" fill="#b88839" />
+      </svg>
+      <svg className="ornate-corner ornate-corner--tr" viewBox="0 0 40 40">
+        <path d="M38 36 V8 Q38 2 32 2 H4 M34 22 Q30 10 18 6" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="32" cy="8" r="2.2" fill="#b88839" />
+      </svg>
+      <svg className="ornate-corner ornate-corner--bl" viewBox="0 0 40 40">
+        <path d="M2 4 V32 Q2 38 8 38 H36 M6 18 Q10 30 22 34" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="8" cy="32" r="2.2" fill="#b88839" />
+      </svg>
+      <svg className="ornate-corner ornate-corner--br" viewBox="0 0 40 40">
+        <path d="M38 4 V32 Q38 38 32 38 H4 M34 18 Q30 30 18 34" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="32" cy="32" r="2.2" fill="#b88839" />
+      </svg>
     </div>
   );
 }
 
-function SpreadPage({ page, side }) {
-  if (!page) {
-    return (
-      <div className={`spread-page spread-page--${side} spread-page--blank`}>
-        <span className="spread-end-note">Finis · Cyber Chronicles</span>
-      </div>
-    );
-  }
-
+function SpreadLeftPage({ spread }) {
+  const { left } = spread;
   return (
-    <article className={`spread-page spread-page--${side}`}>
+    <article className="spread-page spread-page--left">
+      <OrnateCornerFiligree />
       <div className="spread-page-header">
-        <span className="spread-eyebrow">
-          {page.type === 'intro' ? `Preface · ${page.numeral}` : `Chapter ${page.numeral}`}
-        </span>
-        <span className="spread-page-num">Page {page.pageNumber}</span>
+        <span className="spread-eyebrow">{left.eyebrow}</span>
+        <span className="spread-page-num">Page {left.pageNumber}</span>
       </div>
 
-      <h3 className="spread-title">{page.title}</h3>
-      <p className="spread-subtitle">{page.subtitle}</p>
+      <h3 className="spread-title">{left.title}</h3>
+      <div className="spread-vintage-divider" aria-hidden="true"><span>✦</span></div>
+      <p className="spread-subtitle">{left.subtitle}</p>
 
-      <div className="spread-content-row">
-        <div className="spread-text-col">
-          {page.type === 'intro' ? (
-            <dl className="spread-intro-list">
-              {page.fields.map((f) => (
-                <div key={f.label} className="spread-intro-item">
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <>
-              <p className="spread-lesson spread-dropcap">{page.lesson}</p>
-              <div className="spread-scenario">
-                <strong>Story Example:</strong> {page.scenario}
-              </div>
-              <div className="spread-remember">
-                <strong>Remember This:</strong> {page.rememberThis}
-              </div>
-            </>
-          )}
+      <div className="comic-left-stage">
+        <div className="comic-character-frame">
+          <img
+            src={left.image}
+            alt={left.characterName}
+            className="comic-character-img"
+          />
+          <div className="comic-speech-bubble">{left.speech}</div>
+          <div className="comic-quote-plaque">{left.quote}</div>
         </div>
-
-        <CharacterCutout character={page.character} />
       </div>
+    </article>
+  );
+}
+
+function SpreadRightPage({ spread }) {
+  const { right } = spread;
+  return (
+    <article className="spread-page spread-page--right">
+      <OrnateCornerFiligree />
+      <div className="spread-page-header">
+        <span className="spread-eyebrow">Lesson &amp; Tips</span>
+        <span className="spread-page-num">Page {right.pageNumber}</span>
+      </div>
+
+      <div className="comic-right-sections">
+        <section className="comic-info-block">
+          <h4 className="comic-section-heading">
+            <BookOpen size={14} aria-hidden="true" />
+            <span>{right.whatTitle}</span>
+          </h4>
+          <p className="comic-section-text">{right.whatText}</p>
+        </section>
+
+        <section className="comic-info-block">
+          <h4 className="comic-section-heading">
+            <ShieldCheck size={14} aria-hidden="true" />
+            <span>{right.whyTitle}</span>
+          </h4>
+          <p className="comic-section-text comic-why-bullet">
+            <span className="comic-diamond-bullet" aria-hidden="true">◆</span>
+            <span>{right.whyText}</span>
+          </p>
+        </section>
+
+        <section className="comic-info-block">
+          <h4 className="comic-section-heading">Top Tips</h4>
+          <ul className="comic-tips-list">
+            {right.tips.map((tip) => (
+              <li key={tip}>
+                <span className="comic-tip-icon" aria-hidden="true">
+                  <CheckCircle2 size={12} />
+                </span>
+                <span>{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <aside className="comic-remember-note">
+        <span className="comic-remember-pin" aria-hidden="true">
+          <Pin size={12} />
+        </span>
+        <strong>Remember!</strong>
+        <span>{right.remember}</span>
+      </aside>
     </article>
   );
 }
 
 /**
  * Foreground presentation of the selected medieval tome:
- * - extracting: animates smoothly from exact shelf position to center
- * - centered: gentle floating presentation; clicking opens the 2-page spread
- * - opening / open / closing: 2-page open book spread on charred-edge parchment
- *   with real 3D spine-hinged page-turn animation (rotateY around center spine)
- * - returning: smoothly glides back to its exact original shelf slot
+ * - extracting / centered / returning: 3D shelf-to-center flight & return
+ * - opening / open / closing: Ornate Chapters sidebar + 2-page medieval comic spread
+ *   with 3D spine-hinged page-turn animation
  */
 export function FloatingBook({
   stage,
@@ -91,21 +140,18 @@ export function FloatingBook({
   const closeBookBtnRef = useRef(null);
   const turnTimerRef = useRef(null);
 
-  const [spreadStart, setSpreadStart] = useState(0); // 0, 2, 4, ... (Left + Right pages)
-  const [turnDirection, setTurnDirection] = useState(null); // 'next' | 'prev' | null
+  const [spreadIndex, setSpreadIndex] = useState(0);
+  const [turnDirection, setTurnDirection] = useState(null);
   const [isTurning, setIsTurning] = useState(false);
 
   useEffect(() => {
-    if (stage === 'centered') {
-      centeredBtnRef.current?.focus();
-    } else if (stage === 'open') {
-      closeBookBtnRef.current?.focus();
-    }
+    if (stage === 'centered') centeredBtnRef.current?.focus();
+    else if (stage === 'open') closeBookBtnRef.current?.focus();
   }, [stage]);
 
   useEffect(() => {
     if (stage !== 'open') {
-      setSpreadStart(0);
+      setSpreadIndex(0);
       setTurnDirection(null);
       setIsTurning(false);
     }
@@ -120,47 +166,35 @@ export function FloatingBook({
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key !== 'Escape') return;
-      if (stage === 'open') {
-        onCloseOpenBook();
-      } else if (stage === 'centered') {
-        onReturnToShelf();
-      }
+      if (stage === 'open') onCloseOpenBook();
+      else if (stage === 'centered') onReturnToShelf();
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onCloseOpenBook, onReturnToShelf, stage]);
 
-  const turnSpread = (direction) => {
-    if (isTurning || stage !== 'open') return;
-    const nextStart = direction === 'next' ? spreadStart + 2 : spreadStart - 2;
-    if (nextStart < 0 || nextStart >= STORY_PAGES.length) return;
-
+  const jumpToSpread = (targetIndex) => {
+    if (isTurning || stage !== 'open' || targetIndex === spreadIndex) return;
+    if (targetIndex < 0 || targetIndex >= BOOK_SPREADS.length) return;
+    const direction = targetIndex > spreadIndex ? 'next' : 'prev';
     setIsTurning(true);
     setTurnDirection(direction);
     turnTimerRef.current = window.setTimeout(() => {
       turnTimerRef.current = null;
-      setSpreadStart(nextStart);
+      setSpreadIndex(targetIndex);
       setIsTurning(false);
       setTurnDirection(null);
-    }, 680);
+    }, 640);
   };
 
   const extractStyle = useMemo(() => {
     if (!originRect || typeof window === 'undefined') {
-      return {
-        '--extract-x': '0px',
-        '--extract-y': '-40px',
-        '--extract-scale': '0.45',
-      };
+      return { '--extract-x': '0px', '--extract-y': '-40px', '--extract-scale': '0.45' };
     }
-
-    const viewportCenterX = window.innerWidth / 2;
-    const viewportCenterY = window.innerHeight / 2;
-    const dx = originRect.centerX - viewportCenterX;
-    const dy = originRect.centerY - viewportCenterY;
+    const dx = originRect.centerX - window.innerWidth / 2;
+    const dy = originRect.centerY - window.innerHeight / 2;
     const targetWidth = Math.min(370, window.innerWidth * 0.86);
     const ratio = Math.max(0.24, Math.min(0.85, originRect.width / targetWidth));
-
     return {
       '--extract-x': `${dx.toFixed(1)}px`,
       '--extract-y': `${dy.toFixed(1)}px`,
@@ -169,19 +203,11 @@ export function FloatingBook({
   }, [originRect]);
 
   const isBusy =
-    stage === 'extracting' ||
-    stage === 'opening' ||
-    stage === 'closing' ||
-    stage === 'returning';
-
+    stage === 'extracting' || stage === 'opening' || stage === 'closing' || stage === 'returning';
   const isBookOpenFlow = stage === 'opening' || stage === 'open' || stage === 'closing';
   const bookTitle = selectedCopy?.title || FEATURED_BOOK.title;
-  const bookSubtitle = selectedCopy?.subtitle || FEATURED_BOOK.subtitle;
-
-  const leftPage = STORY_PAGES[spreadStart] || null;
-  const rightPage = STORY_PAGES[spreadStart + 1] || null;
-  const hasPrev = spreadStart > 0;
-  const hasNext = spreadStart + 2 < STORY_PAGES.length;
+  const currentSpread = BOOK_SPREADS[spreadIndex] || BOOK_SPREADS[0];
+  const totalPages = BOOK_SPREADS.length * 2;
 
   const stageLabel =
     stage === 'extracting'
@@ -191,10 +217,7 @@ export function FloatingBook({
         : stage === 'opening'
           ? 'Opening Ancient Cover...'
           : stage === 'open'
-            ? `${bookTitle} · Pages ${spreadStart + 1}–${Math.min(
-                spreadStart + 2,
-                STORY_PAGES.length,
-              )} of ${STORY_PAGES.length}`
+            ? `${bookTitle} · Pages ${currentSpread.left.pageNumber}–${currentSpread.right.pageNumber} / ${totalPages}`
             : stage === 'closing'
               ? 'Closing Ancient Cover...'
               : 'Returning Tome to Shelf...';
@@ -226,61 +249,90 @@ export function FloatingBook({
         </div>
 
         <h2 id="floating-book-dialog-title" className="sr-only">
-          {bookTitle} – {bookSubtitle}
+          {bookTitle}
         </h2>
 
         <div className={`floating-book-layout floating-book-layout--${stage}`}>
           {isBookOpenFlow ? (
-            <div className={`open-spread-shell open-spread-shell--${stage}`}>
-              <div className="open-spread-book">
-                {/* Left & Right Pages bound at the center spine */}
-                <SpreadPage page={leftPage} side="left" />
-                <div className="open-spread-spine" aria-hidden="true" />
-                <SpreadPage page={rightPage} side="right" />
+            <div className={`open-spread-workspace open-spread-shell--${stage}`}>
+              {/* Floating Ornate Chapters Sidebar */}
+              <aside className="chapters-sidebar" aria-label="Chapters">
+                <h3 className="chapters-sidebar-title">Chapters</h3>
+                <nav className="chapters-sidebar-list">
+                  {BOOK_SPREADS.map((sp, idx) => (
+                    <button
+                      key={sp.id}
+                      type="button"
+                      className={`chapters-sidebar-btn ${
+                        idx === spreadIndex ? 'chapters-sidebar-btn--active' : ''
+                      }`}
+                      onClick={() => jumpToSpread(idx)}
+                      disabled={isTurning || stage !== 'open'}
+                    >
+                      <span className="chapters-diamond" aria-hidden="true">◆</span>
+                      <span>{sp.navLabel}</span>
+                    </button>
+                  ))}
+                </nav>
+              </aside>
 
-                {/* 3D Spine-Hinged Turning Sheet */}
-                {isTurning && turnDirection ? (
-                  <div
-                    className={`turning-sheet-3d turning-sheet-3d--${turnDirection}`}
-                    aria-hidden="true"
+              {/* 2-Page Open Book Spread */}
+              <div className="open-spread-shell">
+                <div className="open-spread-book">
+                  <SpreadLeftPage spread={currentSpread} />
+                  <div className="open-spread-spine" aria-hidden="true" />
+                  <SpreadRightPage spread={currentSpread} />
+
+                  {isTurning && turnDirection ? (
+                    <div
+                      className={`turning-sheet-3d turning-sheet-3d--${turnDirection}`}
+                      aria-hidden="true"
+                    >
+                      <div className="turning-sheet-face turning-sheet-face--front" />
+                      <div className="turning-sheet-face turning-sheet-face--back" />
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Bottom Bar: Previous | Page X / Y | Next | Close Book */}
+                <div className="spread-controls-bar">
+                  <button
+                    type="button"
+                    className="chapter-nav-btn"
+                    onClick={() => jumpToSpread(spreadIndex - 1)}
+                    disabled={isTurning || spreadIndex === 0 || stage !== 'open'}
                   >
-                    <div className="turning-sheet-face turning-sheet-face--front" />
-                    <div className="turning-sheet-face turning-sheet-face--back" />
-                  </div>
-                ) : null}
-              </div>
+                    <ChevronLeft size={15} aria-hidden="true" />
+                    <span>Previous</span>
+                  </button>
 
-              <div className="spread-controls-bar">
-                <button
-                  type="button"
-                  className="chapter-nav-btn"
-                  onClick={() => turnSpread('prev')}
-                  disabled={isTurning || !hasPrev || stage !== 'open'}
-                >
-                  <ChevronLeft size={15} aria-hidden="true" />
-                  <span>Prev Spread</span>
-                </button>
+                  <span className="spread-page-indicator">
+                    Page {currentSpread.left.pageNumber}–{currentSpread.right.pageNumber} / {totalPages}
+                  </span>
 
-                <button
-                  ref={closeBookBtnRef}
-                  type="button"
-                  className="cta-secondary"
-                  onClick={onCloseOpenBook}
-                  disabled={isTurning || stage !== 'open'}
-                >
-                  <BookX size={16} aria-hidden="true" />
-                  <span>Close Book</span>
-                </button>
+                  <button
+                    type="button"
+                    className="chapter-nav-btn"
+                    onClick={() => jumpToSpread(spreadIndex + 1)}
+                    disabled={
+                      isTurning || spreadIndex === BOOK_SPREADS.length - 1 || stage !== 'open'
+                    }
+                  >
+                    <span>Next</span>
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="chapter-nav-btn"
-                  onClick={() => turnSpread('next')}
-                  disabled={isTurning || !hasNext || stage !== 'open'}
-                >
-                  <span>Next Spread</span>
-                  <ChevronRight size={15} aria-hidden="true" />
-                </button>
+                  <button
+                    ref={closeBookBtnRef}
+                    type="button"
+                    className="cta-secondary"
+                    onClick={onCloseOpenBook}
+                    disabled={isTurning || stage !== 'open'}
+                  >
+                    <BookX size={16} aria-hidden="true" />
+                    <span>Close Book</span>
+                  </button>
+                </div>
               </div>
             </div>
           ) : (

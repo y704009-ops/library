@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <linearGradient id="wg-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f44336"/>
+      <stop offset="100%" stop-color="#b71c1c"/>
+    </linearGradient>
+    <linearGradient id="wg-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e88e5"/>
+      <stop offset="100%" stop-color="#0d47a1"/>
+    </linearGradient>
+  </defs>
+  <path d="M214 300 L155 445 L195 458 L248 325 Z" fill="url(#wg-blue)" stroke="#0a1f44" stroke-width="4"/>
+  <path d="M298 300 L355 430 L318 446 L264 325 Z" fill="url(#wg-blue)" stroke="#0a1f44" stroke-width="4"/>
+  <path d="M155 445 L195 458 L184 476 L144 464 Z" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="3"/>
+  <path d="M355 430 L318 446 L328 465 L368 449 Z" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="3"/>
+  <path d="M192 168 L320 168 L298 308 L214 308 Z" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="4"/>
+  <path d="M196 230 L226 230 L222 306 L214 306 Z" fill="url(#wg-blue)"/>
+  <path d="M316 230 L286 230 L290 306 L298 306 Z" fill="url(#wg-blue)"/>
+  <path d="M192 174 L132 232 L152 256 L208 206 Z" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="4"/>
+  <path d="M320 174 L378 214 L362 242 L302 206 Z" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="4"/>
+  <ellipse cx="256" cy="118" rx="38" ry="44" fill="url(#wg-red)" stroke="#0a1f44" stroke-width="4"/>
+  <path d="M226 112 Q242 98 250 118 Q236 128 226 112 Z" fill="#ffffff" stroke="#0a1f44" stroke-width="3"/>
+  <path d="M286 112 Q270 98 262 118 Q276 128 286 112 Z" fill="#ffffff" stroke="#0a1f44" stroke-width="3"/>
+  <rect x="358" y="182" width="44" height="72" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="364" y="190" width="32" height="52" rx="4" fill="#38bdf8"/>
+  <path d="M380 202 L391 224 H369 Z" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="380" cy="220" r="2" fill="#78350f"/>
+</svg>
