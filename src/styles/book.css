@@ -2716,3 +2716,15 @@
 .spread-controls-bar .chapter-nav-btn:disabled {
   opacity: 0.45;
 }
+
+/* Genuine Transparent PNG Cutout Placement (no stretching, no cropping, no mix-blend-mode) */
+.comic-character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 6px 14px rgba(35, 20, 11, 0.35));
+  -webkit-mask-image: none;
+  mask-image: none;
+}
