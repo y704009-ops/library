@@ -1,23 +1,23 @@
-const avengerLogoImg = '/assets/characters/cutouts/avenger-logo.png';
-const shuriImg = '/assets/characters/cutouts/shuri.png';
-const spidermanImg = '/assets/characters/cutouts/spiderman.png';
-const batmanImg = '/assets/characters/cutouts/batman.png';
-const gojoImg = '/assets/characters/cutouts/gojo.png';
-const lokiImg = '/assets/characters/cutouts/loki.png';
-const conanImg = '/assets/characters/cutouts/conan.png';
-const ironmanImg = '/assets/characters/cutouts/ironman.png';
-const jinwooImg = '/assets/characters/cutouts/jinwoo.png';
-const dekuImg = '/assets/characters/cutouts/deku.png';
-const narutoImg = '/assets/characters/cutouts/naruto.png';
-const captainAmericaImg = '/assets/characters/cutouts/captain-america.png';
-const doctorStrangeImg = '/assets/characters/cutouts/doctor-strange.png';
-const drStoneImg = '/assets/characters/cutouts/dr-stone.png';
-const lDetectiveImg = '/assets/characters/cutouts/l-detective.png';
-const tanjiroImg = '/assets/characters/cutouts/tanjiro.png';
-const venomImg = '/assets/characters/cutouts/venom.png';
-const allmightImg = '/assets/characters/cutouts/allmight.png';
-const arthurImg = '/assets/characters/cutouts/arthur.png';
-const gokuImg = '/assets/characters/cutouts/goku.png';
+import avengerLogoImg from '../assets/characters/avenger-logo.jpg';
+import shuriImg from '../assets/characters/shuri.jpg';
+import spidermanImg from '../assets/characters/spiderman.jpg';
+import batmanImg from '../assets/characters/batman.jpg';
+import gojoImg from '../assets/characters/gojo.jpg';
+import lokiImg from '../assets/characters/loki.jpg';
+import conanImg from '../assets/characters/conan.jpg';
+import ironmanImg from '../assets/characters/ironman.jpg';
+import jinwooImg from '../assets/characters/jinwoo.jpg';
+import dekuImg from '../assets/characters/deku.jpg';
+import narutoImg from '../assets/characters/naruto.jpg';
+import captainAmericaImg from '../assets/characters/captain-america.jpg';
+import doctorStrangeImg from '../assets/characters/doctor-strange.jpg';
+import drStoneImg from '../assets/characters/dr-stone.jpg';
+import lDetectiveImg from '../assets/characters/l-detective.jpg';
+import tanjiroImg from '../assets/characters/tanjiro.jpg';
+import venomImg from '../assets/characters/venom.jpg';
+import allmightImg from '../assets/characters/allmight.jpg';
+import arthurImg from '../assets/characters/arthur.jpg';
+import gokuImg from '../assets/characters/goku.jpg';
 
 /**
  * 16-Spread (32-Page) Medieval Comic Book Structure:
@@ -64,6 +64,12 @@ export const BOOK_SPREADS = [
       subtitle: 'About the College & Cyber Chronicles',
       characterName: 'Shuri',
       image: shuriImg,
+      composition: {
+        objectPosition: 'center center',
+        blendMode: 'normal',
+        bubbleStyle: { top: '10px', right: '10px', left: 'auto', maxWidth: 'clamp(130px, 38%, 175px)' },
+        tailSide: 'bottom-left',
+      },
       speech: 'Innovation and security go hand in hand!',
       quote: '“Smart design protects people before threats even reach them.”',
     },
@@ -91,6 +97,12 @@ export const BOOK_SPREADS = [
       subtitle: 'How messages travel across the web',
       characterName: 'Spider-Man',
       image: spidermanImg,
+      composition: {
+        objectPosition: 'center center',
+        blendMode: 'normal',
+        bubbleStyle: { top: '10px', left: '10px', right: 'auto', maxWidth: 'clamp(125px, 36%, 165px)' },
+        tailSide: 'bottom-right',
+      },
       speech: 'With great Wi-Fi comes great responsibility!',
       quote: '“Once a post leaves your screen, it can travel farther than a web-swing.”',
     },
@@ -118,6 +130,12 @@ export const BOOK_SPREADS = [
       subtitle: 'Forging keys that cannot be guessed',
       characterName: 'Batman',
       image: batmanImg,
+      composition: {
+        objectPosition: 'center center',
+        blendMode: 'normal',
+        bubbleStyle: { top: '12px', right: '10px', left: 'auto', maxWidth: 'clamp(130px, 38%, 175px)' },
+        tailSide: 'bottom-left',
+      },
       speech: 'Even the best cave needs an unbreakable lock.',
       quote: '“A long passphrase is your strongest armor in the dark.”',
     },
@@ -172,6 +190,12 @@ export const BOOK_SPREADS = [
       subtitle: 'Seeing through clever disguises',
       characterName: 'Loki',
       image: lokiImg,
+      composition: {
+        objectPosition: 'center center',
+        blendMode: 'multiply',
+        bubbleStyle: { top: '6px', right: '6px', left: 'auto', maxWidth: 'clamp(118px, 34%, 148px)' },
+        tailSide: 'bottom-left',
+      },
       speech: 'A master of illusions wants you to act fast!',
       quote: '“Scammers wear friendly masks—always verify who is really speaking.”',
     },
@@ -226,6 +250,12 @@ export const BOOK_SPREADS = [
       subtitle: 'Guarding your personal footprint',
       characterName: 'Sung Jin-Woo',
       image: jinwooImg,
+      composition: {
+        objectPosition: 'center top',
+        blendMode: 'multiply',
+        bubbleStyle: { top: '24px', left: '4px', right: 'auto', maxWidth: '112px' },
+        tailSide: 'bottom-right',
+      },
       speech: 'Level up your privacy settings!',
       quote: '“Control who can see your profile before shadows slip in.”',
     },

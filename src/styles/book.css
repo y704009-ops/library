@@ -2728,3 +2728,237 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+
+/* Phase 1: Clean Antique Parchment Page System (no character images, no generic boxes) */
+.comic-left-stage--parchment-only {
+  justify-content: space-between;
+  padding: 12px 6px 6px;
+}
+
+.parchment-illustration-space {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parchment-space-seal {
+  font-size: 1.6rem;
+  color: rgba(140, 99, 35, 0.32);
+}
+
+.comic-left-stage--parchment-only .comic-quote-plaque {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  background: linear-gradient(145deg, rgba(64, 34, 16, 0.88), rgba(34, 17, 7, 0.92));
+  border: 1.5px solid rgba(201, 156, 67, 0.72);
+}
+
+/* Keep page header labels cleanly inside the ornate border & crisp against parchment */
+.spread-page-header {
+  padding: 0 24px 6px;
+  color: #4a2a12;
+}
+
+/* Phase 1 Final Layout Fix: Fit sidebar, open book spread, and pagination cleanly in 1280x800 */
+@media (min-width: 901px) {
+  .book-overlay-scrim {
+    padding: 12px 18px;
+  }
+
+  .floating-book-stage {
+    gap: 10px;
+  }
+
+  .open-spread-workspace {
+    width: min(1220px, 96vw);
+    flex-direction: row;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .chapters-sidebar {
+    width: 172px;
+    max-height: calc(100dvh - 110px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chapters-sidebar-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .open-spread-book {
+    min-height: clamp(410px, 64vh, 570px);
+  }
+}
+
+/* Phase 2 Sample Spread: Natural Antique-Framed Character Portrait (Pages 3-4 only) */
+.comic-left-stage--sample-hero {
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px 4px;
+  gap: 8px;
+}
+
+.phase2-sample-portrait-frame {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-height: clamp(190px, 31vh, 270px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(158, 114, 42, 0.72);
+  background: radial-gradient(circle at 50% 45%, rgba(64, 34, 16, 0.14), rgba(34, 17, 7, 0.24));
+  box-shadow:
+    0 8px 18px rgba(35, 20, 11, 0.34),
+    inset 0 0 12px rgba(58, 32, 14, 0.28);
+}
+
+.phase2-sample-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 6px;
+  display: block;
+}
+
+.comic-speech-bubble--sample {
+  position: relative;
+  top: auto;
+  right: auto;
+  max-width: 90%;
+  align-self: flex-end;
+}
+
+.comic-left-stage--sample-hero .comic-quote-plaque {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+}
+
+/* Phase 2 Refined Antique Arched Portrait Frame (Pages 3-4 only, inspired by new ref) */
+.phase2-sample-portrait-frame {
+  padding: 10px 12px 12px;
+  border-radius: 48% 48% 10px 10px / 22% 22% 10px 10px;
+  border: 2px solid #9e722a;
+  box-shadow:
+    inset 0 0 0 3px rgba(158, 114, 42, 0.24),
+    inset 0 6px 18px rgba(35, 20, 11, 0.42),
+    0 10px 22px rgba(35, 20, 11, 0.32);
+  background: radial-gradient(circle at 50% 45%, rgba(88, 52, 24, 0.12), rgba(42, 22, 10, 0.28));
+}
+
+.phase2-sample-portrait-img {
+  border-radius: 44% 44% 6px 6px / 18% 18% 6px 6px;
+  filter: sepia(0.08) contrast(1.03);
+}
+
+/* Reference-Driven Illuminated Composition (Pages 3-4 only, no oval/rectangular box) */
+.illuminated-story-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 2px;
+}
+
+.illuminated-art-layer {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.illuminated-hero-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: sepia(0.14) contrast(1.06);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 78% at 50% 45%,
+    #000 42%,
+    rgba(0, 0, 0, 0.45) 70%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 78% at 50% 45%,
+    #000 42%,
+    rgba(0, 0, 0, 0.45) 70%,
+    transparent 96%
+  );
+}
+
+.illuminated-vine-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.comic-speech-bubble--illuminated {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  max-width: 48%;
+  z-index: 4;
+}
+
+.illuminated-story-stage .comic-quote-plaque {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+}
+
+/* Targeted Positioning Fix: Move illuminated speech bubble to empty upper-right */
+.comic-speech-bubble--illuminated {
+  top: 10px;
+  right: 10px;
+  left: auto;
+  max-width: clamp(130px, 38%, 175px);
+}
+
+.illuminated-hero-art {
+  max-height: clamp(200px, 31vh, 255px);
+  width: 100%;
+  object-fit: contain;
+}
+
+.comic-speech-bubble--illuminated[data-tail="bottom-left"]::after {
+  left: 16px;
+  right: auto;
+}
+
+.comic-speech-bubble--illuminated[data-tail="bottom-right"]::after {
+  left: auto;
+  right: 18px;
+}

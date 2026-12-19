@@ -2,65 +2,74 @@
   <defs>
     <!-- Organic parchment fiber grain -->
     <filter id="parchment-grain" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="5" seed="11" result="noise"/>
-      <feDiffuseLighting in="noise" lighting-color="#f3deb3" surfaceScale="1.6" result="lit">
-        <feDistantLight azimuth="45" elevation="62"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="5" seed="17" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#f2dab0" surfaceScale="2.1" result="lit">
+        <feDistantLight azimuth="48" elevation="58"/>
       </feDiffuseLighting>
       <feColorMatrix type="matrix" values="
-        0.95 0 0 0 0.04
-        0 0.88 0 0 0.02
-        0 0 0.72 0 0.01
-        0 0 0 0.42 0"/>
+        0.92 0 0 0 0.04
+        0 0.84 0 0 0.02
+        0 0 0.66 0 0.01
+        0 0 0 0.52 0"/>
     </filter>
 
     <!-- Irregular burnt edge displacement -->
     <filter id="burnt-edge" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="7" result="turb"/>
-      <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="9" result="turb"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="20" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
 
-    <radialGradient id="base-wash" cx="50%" cy="48%" r="68%">
-      <stop offset="0%" stop-color="#f4e2bc"/>
-      <stop offset="55%" stop-color="#e3c692"/>
-      <stop offset="85%" stop-color="#bd9258"/>
-      <stop offset="100%" stop-color="#6b421c"/>
+    <radialGradient id="base-wash" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#f5e3be"/>
+      <stop offset="50%" stop-color="#e2c28c"/>
+      <stop offset="82%" stop-color="#b98b50"/>
+      <stop offset="100%" stop-color="#613917"/>
     </radialGradient>
 
-    <radialGradient id="scorch-tl" cx="0%" cy="0%" r="48%">
-      <stop offset="0%" stop-color="#2a1306" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#5a2f12" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#5a2f12" stop-opacity="0"/>
+    <!-- Subtle uneven tea/ink age stains -->
+    <radialGradient id="stain-1" cx="24%" cy="32%" r="28%">
+      <stop offset="0%" stop-color="#8b5a2b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8b5a2b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="scorch-tr" cx="100%" cy="0%" r="45%">
-      <stop offset="0%" stop-color="#241005" stop-opacity="0.68"/>
-      <stop offset="45%" stop-color="#52290f" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#52290f" stop-opacity="0"/>
+    <radialGradient id="stain-2" cx="76%" cy="66%" r="32%">
+      <stop offset="0%" stop-color="#7a4c22" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7a4c22" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="scorch-bl" cx="0%" cy="100%" r="50%">
-      <stop offset="0%" stop-color="#210e04" stop-opacity="0.76"/>
-      <stop offset="48%" stop-color="#4e260d" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#4e260d" stop-opacity="0"/>
+
+    <!-- Charred & darkened corners -->
+    <radialGradient id="scorch-tl" cx="0%" cy="0%" r="52%">
+      <stop offset="0%" stop-color="#220e04" stop-opacity="0.82"/>
+      <stop offset="42%" stop-color="#52290e" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#52290e" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="scorch-br" cx="100%" cy="100%" r="48%">
-      <stop offset="0%" stop-color="#241005" stop-opacity="0.72"/>
-      <stop offset="48%" stop-color="#542b10" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#542b10" stop-opacity="0"/>
+    <radialGradient id="scorch-tr" cx="100%" cy="0%" r="50%">
+      <stop offset="0%" stop-color="#1f0d04" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#4d250c" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#4d250c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="scorch-bl" cx="0%" cy="100%" r="54%">
+      <stop offset="0%" stop-color="#1d0b03" stop-opacity="0.84"/>
+      <stop offset="44%" stop-color="#4a230b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#4a230b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="scorch-br" cx="100%" cy="100%" r="52%">
+      <stop offset="0%" stop-color="#210d04" stop-opacity="0.8"/>
+      <stop offset="44%" stop-color="#4f260d" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#4f260d" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <!-- Base aged parchment wash -->
   <rect width="600" height="800" fill="url(#base-wash)"/>
+  <rect width="600" height="800" fill="url(#stain-1)"/>
+  <rect width="600" height="800" fill="url(#stain-2)"/>
+  <rect width="600" height="800" filter="url(#parchment-grain)" opacity="0.78"/>
 
-  <!-- Mottled paper grain overlay -->
-  <rect width="600" height="800" filter="url(#parchment-grain)" opacity="0.72"/>
-
-  <!-- Irregular scorch & burnt marks on all 4 corners and side edges -->
+  <!-- Scorched corners and darkened irregular edges -->
   <rect width="600" height="800" fill="url(#scorch-tl)"/>
   <rect width="600" height="800" fill="url(#scorch-tr)"/>
   <rect width="600" height="800" fill="url(#scorch-bl)"/>
   <rect width="600" height="800" fill="url(#scorch-br)"/>
 
-  <!-- Irregular burnt outer rim -->
-  <rect x="4" y="4" width="592" height="792" fill="none" stroke="#2d1507" stroke-width="14" opacity="0.55" filter="url(#burnt-edge)"/>
-  <rect x="10" y="10" width="580" height="780" fill="none" stroke="#5c3114" stroke-width="6" opacity="0.45" filter="url(#burnt-edge)"/>
+  <rect x="3" y="3" width="594" height="794" fill="none" stroke="#241005" stroke-width="18" opacity="0.62" filter="url(#burnt-edge)"/>
+  <rect x="11" y="11" width="578" height="778" fill="none" stroke="#542b10" stroke-width="7" opacity="0.48" filter="url(#burnt-edge)"/>
 </svg>

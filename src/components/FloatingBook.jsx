@@ -17,21 +17,29 @@ import { BookCover } from './BookCover';
 function OrnateCornerFiligree() {
   return (
     <div className="spread-ornate-border" aria-hidden="true">
-      <svg className="ornate-corner ornate-corner--tl" viewBox="0 0 40 40">
-        <path d="M2 36 V8 Q2 2 8 2 H36 M6 22 Q10 10 22 6" fill="none" stroke="#9e6d24" strokeWidth="2" />
-        <circle cx="8" cy="8" r="2.2" fill="#b88839" />
+      <svg className="ornate-corner ornate-corner--tl" viewBox="0 0 48 48">
+        <path d="M2 44 V10 Q2 2 10 2 H44 M6 28 Q10 10 28 6 M12 18 Q16 12 22 12" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="9" cy="9" r="2.6" fill="#c99c43" />
+        <circle cx="19" cy="9" r="1.4" fill="#9e6d24" />
+        <circle cx="9" cy="19" r="1.4" fill="#9e6d24" />
       </svg>
-      <svg className="ornate-corner ornate-corner--tr" viewBox="0 0 40 40">
-        <path d="M38 36 V8 Q38 2 32 2 H4 M34 22 Q30 10 18 6" fill="none" stroke="#9e6d24" strokeWidth="2" />
-        <circle cx="32" cy="8" r="2.2" fill="#b88839" />
+      <svg className="ornate-corner ornate-corner--tr" viewBox="0 0 48 48">
+        <path d="M46 44 V10 Q46 2 38 2 H4 M42 28 Q38 10 20 6 M36 18 Q32 12 26 12" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="39" cy="9" r="2.6" fill="#c99c43" />
+        <circle cx="29" cy="9" r="1.4" fill="#9e6d24" />
+        <circle cx="39" cy="19" r="1.4" fill="#9e6d24" />
       </svg>
-      <svg className="ornate-corner ornate-corner--bl" viewBox="0 0 40 40">
-        <path d="M2 4 V32 Q2 38 8 38 H36 M6 18 Q10 30 22 34" fill="none" stroke="#9e6d24" strokeWidth="2" />
-        <circle cx="8" cy="32" r="2.2" fill="#b88839" />
+      <svg className="ornate-corner ornate-corner--bl" viewBox="0 0 48 48">
+        <path d="M2 4 V38 Q2 46 10 46 H44 M6 20 Q10 38 28 42 M12 30 Q16 36 22 36" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="9" cy="39" r="2.6" fill="#c99c43" />
+        <circle cx="19" cy="39" r="1.4" fill="#9e6d24" />
+        <circle cx="9" cy="29" r="1.4" fill="#9e6d24" />
       </svg>
-      <svg className="ornate-corner ornate-corner--br" viewBox="0 0 40 40">
-        <path d="M38 4 V32 Q38 38 32 38 H4 M34 18 Q30 30 18 34" fill="none" stroke="#9e6d24" strokeWidth="2" />
-        <circle cx="32" cy="32" r="2.2" fill="#b88839" />
+      <svg className="ornate-corner ornate-corner--br" viewBox="0 0 48 48">
+        <path d="M46 4 V38 Q46 46 38 46 H4 M42 20 Q38 38 20 42 M36 30 Q32 36 26 36" fill="none" stroke="#9e6d24" strokeWidth="2" />
+        <circle cx="39" cy="39" r="2.6" fill="#c99c43" />
+        <circle cx="29" cy="39" r="1.4" fill="#9e6d24" />
+        <circle cx="39" cy="29" r="1.4" fill="#9e6d24" />
       </svg>
     </div>
   );
@@ -51,17 +59,61 @@ function SpreadLeftPage({ spread }) {
       <div className="spread-vintage-divider" aria-hidden="true"><span>✦</span></div>
       <p className="spread-subtitle">{left.subtitle}</p>
 
-      <div className="comic-left-stage">
-        <div className="comic-character-frame">
-          <img
-            src={left.image}
-            alt={left.characterName}
-            className="comic-character-img"
-          />
-          <div className="comic-speech-bubble">{left.speech}</div>
+      {spread.id === 'intro-college' || left.composition ? (
+        <div className="illuminated-story-stage">
+          <div className="illuminated-art-layer">
+            <img
+              src={left.image}
+              alt={left.characterName}
+              className="illuminated-hero-art"
+              style={{
+                objectPosition: left.composition?.objectPosition || 'center center',
+                mixBlendMode: left.composition?.blendMode || 'normal',
+              }}
+            />
+            <svg className="illuminated-vine-frame" viewBox="0 0 320 260" aria-hidden="true">
+              <path
+                d="M16 244 V48 Q16 16 48 16 H272 Q304 16 304 48 V244"
+                fill="none"
+                stroke="#8c5f20"
+                strokeWidth="1.6"
+                strokeDasharray="6 4"
+                opacity="0.7"
+              />
+              <path
+                d="M24 236 V54 Q24 26 52 26 H268 Q296 26 296 54 V236"
+                fill="none"
+                stroke="#b88839"
+                strokeWidth="1"
+                opacity="0.55"
+              />
+              <path
+                d="M140 16 Q160 4 180 16 M152 12 L160 6 L168 12"
+                fill="none"
+                stroke="#9e6d24"
+                strokeWidth="1.6"
+              />
+            </svg>
+            {left.speech ? (
+              <div
+                className="comic-speech-bubble comic-speech-bubble--illuminated"
+                data-tail={left.composition?.tailSide || 'bottom-left'}
+                style={left.composition?.bubbleStyle}
+              >
+                {left.speech}
+              </div>
+            ) : null}
+          </div>
           <div className="comic-quote-plaque">{left.quote}</div>
         </div>
-      </div>
+      ) : (
+        <div className="comic-left-stage comic-left-stage--parchment-only">
+          <div className="parchment-illustration-space" aria-hidden="true">
+            <span className="parchment-space-seal">✦</span>
+          </div>
+          <div className="comic-quote-plaque">{left.quote}</div>
+        </div>
+      )}
     </article>
   );
 }
