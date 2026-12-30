@@ -633,6 +633,327 @@
 }
 
 /* Floating Ornate Chapters Sidebar & Comic Spread Workspace */
+.open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
 .open-spread-workspace {
   width: min(1240px, 97vw);
   display: flex;
@@ -882,7 +1203,328 @@
 }
 
 @media (max-width: 900px) {
-  .open-spread-workspace {
+  .open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
+.open-spread-workspace {
     flex-direction: column;
     align-items: center;
   }
@@ -1270,6 +1912,327 @@
 }
 
 /* Floating Ornate Chapters Sidebar & Comic Spread Workspace */
+.open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
 .open-spread-workspace {
   width: min(1240px, 97vw);
   display: flex;
@@ -1519,7 +2482,328 @@
 }
 
 @media (max-width: 900px) {
-  .open-spread-workspace {
+  .open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
+.open-spread-workspace {
     flex-direction: column;
     align-items: center;
   }
@@ -2013,6 +3297,327 @@
 }
 
 /* Floating Ornate Chapters Sidebar & Comic Spread Workspace */
+.open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
 .open-spread-workspace {
   width: min(1240px, 97vw);
   display: flex;
@@ -2262,7 +3867,328 @@
 }
 
 @media (max-width: 900px) {
-  .open-spread-workspace {
+  .open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
+.open-spread-workspace {
     flex-direction: column;
     align-items: center;
   }
@@ -2774,7 +4700,328 @@
     gap: 10px;
   }
 
-  .open-spread-workspace {
+  .open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
+.open-spread-workspace {
     width: min(1220px, 96vw);
     flex-direction: row;
     align-items: stretch;
@@ -2949,8 +5196,493 @@
 
 .illuminated-hero-art {
   max-height: clamp(200px, 31vh, 255px);
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   object-fit: contain;
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 48%, #000 54%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 48%, #000 54%, transparent 94%);
+  mix-blend-mode: multiply;
+  filter: sepia(0.18) contrast(1.06);
+}
+
+/* Clip 3D page-flip sheet inside the open book spread */
+.book-spread {
+  overflow: hidden;
+}
+
+/* Dark wood & antique gold scrollbar for Chapters sidebar */
+.chapters-sidebar-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chapters-sidebar-list::-webkit-scrollbar-track {
+  background: rgba(24, 15, 8, 0.85);
+  border-radius: 4px;
+}
+
+.chapters-sidebar-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b88839, #7a5018);
+  border-radius: 4px;
+}
+
+/* Hover lantern shimmer on character artwork */
+.illuminated-art-layer:hover .illuminated-hero-art {
+  filter: sepia(0.12) contrast(1.08) drop-shadow(0 0 14px rgba(212, 162, 76, 0.36));
+  transition: filter 0.35s ease;
+}
+
+/* Faint antique compass watermark & wax seal on Left Page */
+.parchment-compass-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -56%);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.parchment-wax-seal {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: 0.9rem;
+  color: rgba(122, 42, 24, 0.45);
+  pointer-events: none;
+}
+
+/* Small sepia/gold topic stamp on Right Page */
+.right-topic-stamp {
+  position: absolute;
+  top: 26px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Red-and-gold silk bookmark ribbon */
+.silk-bookmark-ribbon {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 44px;
+  background: linear-gradient(180deg, #8b1e1e 0%, #641111 100%);
+  border-left: 1px solid #d4a24c;
+  border-right: 1px solid #d4a24c;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 12;
+  pointer-events: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Interactive Cyber Guardian Trial Quiz */
+.guardian-quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.guardian-quiz-q {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2f1b0c;
+}
+
+.guardian-quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.guardian-quiz-opt {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(140, 95, 32, 0.45);
+  background: rgba(247, 232, 198, 0.55);
+  color: #3b2310;
+  cursor: pointer;
+}
+
+.guardian-quiz-opt--correct {
+  background: rgba(46, 125, 50, 0.2);
+  border-color: #2e7d32;
+  color: #1b4d1e;
+  font-weight: 700;
+}
+
+.guardian-quiz-opt--wrong {
+  background: rgba(183, 28, 28, 0.16);
+  border-color: #b71c1c;
+  color: #7f1212;
+}
+
+.guardian-quiz-result {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 1px solid #9e6d24;
+  border-radius: 5px;
+  background: rgba(212, 162, 76, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #2f1b0c;
+}
+
+.guardian-quiz-reset {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #8c5f20;
+  background: #f5e2b8;
+  color: #3b2310;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+/* Center 2-page open book cleanly inside 100dvh with no scrollbars */
+.floating-book-stage {
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.open-spread-footer {
+  position: relative;
+  z-index: 20;
+}
+
+.spread-page--clickable {
+  cursor: pointer;
+  transition: filter 0.22s ease;
+}
+
+.spread-page--left.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+.spread-page--right.spread-page--clickable:hover {
+  filter: brightness(1.03);
+  box-shadow: inset -12px 0 22px rgba(184, 136, 57, 0.14);
+}
+
+/* Styled 3D flipping parchment sheet with faint text-line rules, crest watermark, and spine shadow */
+.turning-sheet-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(42, 22, 8, 0.24) 0%, rgba(42, 22, 8, 0.04) 14%, transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 22px,
+      rgba(120, 82, 36, 0.08) 23px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 50% 45%, #f5e6c4 0%, #e4c890 78%, #cba562 100%);
+  box-shadow: inset 0 0 28px rgba(72, 42, 14, 0.22);
+}
+
+.turning-sheet-watermark {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  filter: sepia(0.65) contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pass / Fail Quiz Outcome Cards */
+.guardian-quiz-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 10px;
+  margin-top: 8px;
+}
+
+.grand-seal-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9e1b1b 0%, #630c0c 72%, #3d0505 100%);
+  border: 3px solid #d4a24c;
+  box-shadow: 0 6px 16px rgba(60, 14, 10, 0.4), inset 0 0 0 3px rgba(212, 162, 76, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.grand-seal-star {
+  font-size: 2rem;
+  color: #f5d88e;
+}
+
+.grand-seal-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.05rem;
+  color: #4a2709;
+}
+
+.grand-seal-subtitle,
+.grand-seal-score {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3b2310;
+}
+
+.grand-seal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.grand-seal-return-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #9e6d24;
+  background: linear-gradient(180deg, #5e3814, #3a2009);
+  color: #f7e4b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guardian-retry-avatar {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: sepia(0.2) contrast(1.06);
+}
+
+.guardian-fail-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.guardian-retry-avatar--large {
+  width: 150px;
+  height: 190px;
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 58%, transparent 96%);
+}
+
+.guardian-fail-msg--left,
+.guardian-fail-msg--right {
+  font-size: 0.74rem;
+  padding: 7px 9px;
+}
+
+.guardian-fail-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.guardian-retry-bubble {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #8c5f20;
+  background: linear-gradient(160deg, #fbf0d4 0%, #edd7a6 100%);
+  color: #3b2310;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.guardian-quiz-opt--selected {
+  background: rgba(184, 136, 57, 0.35);
+  border-color: #8c5f20;
+  font-weight: 700;
+}
+
+.guardian-quiz-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.guardian-decree-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 12px;
+  margin-top: 4px;
+  background: radial-gradient(circle at 50% 45%, #fbf0d4 0%, #ead098 78%, #d4b06a 100%);
+  border: 2px solid #9e6d24;
+  box-shadow: inset 0 0 18px rgba(120, 74, 22, 0.22), 0 6px 18px rgba(42, 22, 8, 0.28);
+  border-radius: 4px;
+}
+
+.guardian-decree-filigree {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.guardian-decree-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 1;
+}
+
+.guardian-decree-wings {
+  width: 96px;
+  height: 34px;
+}
+
+.guardian-decree-banner {
+  padding: 2px 10px;
+  background: linear-gradient(180deg, #9e1b1b 0%, #630c0c 100%);
+  border: 1px solid #d4a24c;
+  color: #f7e4b6;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+.guardian-decree-laurel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.16), rgba(212, 162, 76, 0.35), rgba(212, 162, 76, 0.16));
+  border-top: 1px solid #9e6d24;
+  border-bottom: 1px solid #9e6d24;
+  font-size: 0.78rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-signatures {
+  display: flex;
+  justify-content: space-between;
+  width: 86%;
+  margin-top: 4px;
+  gap: 12px;
+}
+
+.guardian-sig-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.guardian-sig-script,
+.guardian-sig-input {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #3b2310;
+  border: 0;
+  border-bottom: 1px solid rgba(90, 52, 14, 0.55);
+  background: transparent;
+  text-align: center;
+  width: 100%;
+  padding: 0 0 1px;
+  outline: none;
+}
+
+.guardian-sig-label {
+  font-size: 0.55rem;
+  color: #6a4218;
+  margin-top: 2px;
+}
+
+.guardian-decree-wax-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 38px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wax-seal-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88e 0%, #c89432 55%, #7a5012 100%);
+  border: 1.5px solid #5a380a;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #4a2709;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.wax-seal-ribbons {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 20px;
+  background: linear-gradient(180deg, #9e1b1b, #5a0b0b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: 1;
+}
+
+.guardian-decree-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a4e16;
+}
+
+.guardian-decree-title {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.18rem;
+  color: #3a1f08;
+}
+
+.guardian-decree-body {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #3b2310;
+  line-height: 1.4;
+}
+
+.open-spread-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
 }
 
 /* Page 1-2 (intro-team) illuminated manuscript ornaments */
@@ -3044,4 +5776,413 @@
 .comic-speech-bubble--illuminated[data-tail="bottom-right"]::after {
   left: auto;
   right: 18px;
+}
+
+/* ==========================================================================
+   MANHWA / COMIC-BOOK PANEL STYLE (Inspired by Lookism)
+   Preserves aged parchment book frame, 3D page turns, and final quiz.
+   ========================================================================== */
+
+.manhwa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 18px 14px;
+}
+
+.manhwa-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+}
+
+.manhwa-issue-tag {
+  background: #1b1109;
+  color: #f4d898;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border: 1.5px solid #9e6d24;
+  box-shadow: 2px 2px 0 rgba(27, 17, 9, 0.35);
+}
+
+.manhwa-page-num {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #4a2a0e;
+  background: rgba(247, 232, 198, 0.85);
+  border: 1.5px solid #1b1109;
+  padding: 2px 7px;
+}
+
+.manhwa-title {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.08rem, 1.5vw, 1.38rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #1b1109;
+  text-shadow: 1px 1px 0 rgba(247, 232, 198, 0.9);
+  position: relative;
+  z-index: 3;
+}
+
+/* Sharp bold-bordered comic panels */
+.manhwa-panel {
+  position: relative;
+  border: 2.5px solid #1b1109;
+  background: #fbf1d8;
+  box-shadow: 3px 3px 0 rgba(27, 17, 9, 0.35);
+  overflow: visible;
+}
+
+/* PANEL 1: Full-Bleed Dramatic Hero Panel */
+.manhwa-panel--hero {
+  flex: 1 1 auto;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #1b1109;
+}
+
+.manhwa-hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1b1109;
+}
+
+.manhwa-hero-media--light {
+  background: radial-gradient(circle at 50% 42%, #fdf4dc 0%, #e7cfa0 100%);
+}
+
+.manhwa-hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(1.05);
+  transition: transform 0.4s ease;
+}
+
+.manhwa-panel--hero:hover .manhwa-hero-img {
+  transform: scale(1.04);
+}
+
+.manhwa-speed-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 9, 4, 0.12) 0%, transparent 32%, transparent 64%, rgba(16, 9, 4, 0.58) 100%),
+    repeating-conic-gradient(
+      from 0deg at 50% 48%,
+      transparent 0deg,
+      transparent 11deg,
+      rgba(255, 245, 220, 0.08) 11.4deg,
+      transparent 12deg
+    );
+}
+
+.manhwa-narration-tag {
+  position: relative;
+  z-index: 4;
+  align-self: flex-start;
+  background: #1b1109;
+  color: #f7ead0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1.5px solid #d4a24c;
+}
+
+.manhwa-narration-tag--top {
+  position: absolute;
+  top: 8px;
+  left: -6px;
+  max-width: 58%;
+  box-shadow: 2px 2px 0 rgba(27, 17, 9, 0.45);
+}
+
+.manhwa-narration-tag--right {
+  left: auto;
+  right: -6px;
+  text-align: right;
+}
+
+/* Bold Manhwa-style Oval Speech Bubble overlapping panel edge */
+.manhwa-oval-bubble {
+  position: absolute;
+  top: 12px;
+  right: -10px;
+  z-index: 6;
+  max-width: 158px;
+  padding: 10px 14px;
+  background: #fffaf0;
+  color: #16100a;
+  border: 2.5px solid #1b1109;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  box-shadow: 3px 3px 0 rgba(27, 17, 9, 0.35);
+}
+
+.manhwa-oval-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 26px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 13px solid #1b1109;
+  transform: rotate(18deg);
+}
+
+.manhwa-oval-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 28px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 2px solid transparent;
+  border-top: 10px solid #fffaf0;
+  transform: rotate(18deg);
+}
+
+.manhwa-oval-bubble[data-tail="bottom-right"] {
+  right: auto;
+  left: -10px;
+}
+
+.manhwa-oval-bubble[data-tail="bottom-right"]::before {
+  left: auto;
+  right: 26px;
+  transform: scaleX(-1) rotate(18deg);
+}
+
+.manhwa-oval-bubble[data-tail="bottom-right"]::after {
+  left: auto;
+  right: 28px;
+  transform: scaleX(-1) rotate(18deg);
+}
+
+.manhwa-oval-text {
+  display: block;
+}
+
+.manhwa-oval-secondary {
+  display: block;
+  margin-top: 3px;
+  padding-top: 2px;
+  border-top: 1.5px solid #9e6d24;
+  color: #7c1414;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}
+
+/* Rectangular Caption Box overlapping lower panel edge */
+.manhwa-caption-box {
+  position: relative;
+  z-index: 5;
+  margin: 0 8px 8px;
+  padding: 7px 11px;
+  background: #f9e8c2;
+  color: #1b1109;
+  border: 2px solid #1b1109;
+  box-shadow: 3px 3px 0 #1b1109;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* RIGHT PAGE: 3-Panel Stack (Setup -> Trap/Twist -> Hero Lesson -> Remember!) */
+.manhwa-panel-stack {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  z-index: 3;
+}
+
+.manhwa-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1.5px solid #1b1109;
+  margin-bottom: 4px;
+}
+
+.manhwa-panel-badge--gold {
+  background: #f2c96b;
+  color: #1b1109;
+}
+
+.manhwa-panel-badge--crimson {
+  background: #8b1e1e;
+  color: #fff6e0;
+}
+
+.manhwa-panel-badge--ink {
+  background: #1b1109;
+  color: #f4d898;
+}
+
+.manhwa-panel-text {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.28;
+  font-weight: 600;
+  color: #21140b;
+}
+
+/* PANEL 2: Setup with dramatic inset crop */
+.manhwa-panel--setup {
+  display: grid;
+  grid-template-columns: 1fr 86px;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  background: #fcf3dc;
+}
+
+.manhwa-setup-copy {
+  padding: 8px 10px;
+}
+
+.manhwa-inset-crop {
+  border-left: 2.5px solid #1b1109;
+  overflow: hidden;
+  background: #1b1109;
+}
+
+.manhwa-inset-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: contrast(1.1);
+}
+
+/* PANEL 3: Trap / Twist with diagonal comic halftone accent */
+.manhwa-panel--twist {
+  padding: 8px 10px;
+  background: linear-gradient(125deg, #2b1410 0%, #1d0e0b 100%);
+  color: #f7ead0;
+  overflow: hidden;
+}
+
+.manhwa-twist-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -35deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(212, 162, 76, 0.06) 10px,
+    rgba(212, 162, 76, 0.06) 12px
+  );
+}
+
+.manhwa-panel-text--twist {
+  position: relative;
+  z-index: 2;
+  color: #fff3d8;
+}
+
+/* PANEL 4: Hero Lesson Action Beats */
+.manhwa-panel--lesson {
+  padding: 8px 10px;
+  background: #f8ebd0;
+}
+
+.manhwa-beats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.manhwa-beat-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 7px;
+  background: #fffaf0;
+  border: 1.8px solid #1b1109;
+  box-shadow: 2px 2px 0 rgba(27, 17, 9, 0.22);
+}
+
+.manhwa-beat-num {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: #f4d898;
+  background: #1b1109;
+  padding: 2px 5px;
+  letter-spacing: 0.05em;
+}
+
+.manhwa-beat-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1b1109;
+}
+
+/* REMEMBER! Rectangular Caption Box */
+.manhwa-remember-box {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #f2c96b;
+  color: #1b1109;
+  border: 2.5px solid #1b1109;
+  box-shadow: 3px 3px 0 #1b1109;
+}
+
+.manhwa-remember-tag {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #1b1109;
+  color: #f4d898;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 3px 6px;
+}
+
+.manhwa-remember-text {
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.2;
 }

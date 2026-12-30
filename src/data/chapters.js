@@ -108,7 +108,7 @@ export const BOOK_SPREADS = [
     id: 'ch-1',
     navLabel: '1. Hidden Internet',
     left: {
-      pageNumber: 3,
+      pageNumber: 5,
       eyebrow: 'Chapter I',
       title: 'The Hidden World of the Internet',
       subtitle: 'How messages travel across the web',
@@ -124,7 +124,7 @@ export const BOOK_SPREADS = [
       quote: '“Once a post leaves your screen, it can travel farther than a web-swing.”',
     },
     right: {
-      pageNumber: 4,
+      pageNumber: 6,
       whatTitle: 'What is the Internet?',
       whatText: 'A global web of cables and wireless towers carrying tiny packets of data between devices.',
       whyTitle: 'Why is it Important?',
@@ -141,7 +141,7 @@ export const BOOK_SPREADS = [
     id: 'ch-2',
     navLabel: '2. Strong Passwords',
     left: {
-      pageNumber: 5,
+      pageNumber: 7,
       eyebrow: 'Chapter II',
       title: 'The Mystery of Strong Passwords',
       subtitle: 'Forging keys that cannot be guessed',
@@ -157,7 +157,7 @@ export const BOOK_SPREADS = [
       quote: '“A long passphrase is your strongest armor in the dark.”',
     },
     right: {
-      pageNumber: 6,
+      pageNumber: 8,
       whatTitle: 'What is a Strong Password?',
       whatText: 'A unique mix of 3–4 random words, numbers, and symbols that strangers cannot guess.',
       whyTitle: 'Why is it Important?',
@@ -174,7 +174,7 @@ export const BOOK_SPREADS = [
     id: 'ch-3',
     navLabel: '3. Suspicious Links',
     left: {
-      pageNumber: 7,
+      pageNumber: 9,
       eyebrow: 'Chapter III',
       title: 'The Trap Behind Suspicious Links',
       subtitle: 'Spotting tricks before you click',
@@ -195,7 +195,7 @@ export const BOOK_SPREADS = [
       quote: '“Pause for five seconds—if it feels rushed, it is probably a trap.”',
     },
     right: {
-      pageNumber: 8,
+      pageNumber: 10,
       whatTitle: 'What is a Suspicious Link?',
       whatText: 'A fake web address disguised as a prize, game reward, or urgent warning.',
       whyTitle: 'Why is it Important?',
@@ -212,7 +212,7 @@ export const BOOK_SPREADS = [
     id: 'ch-4',
     navLabel: '4. Phishing Tricks',
     left: {
-      pageNumber: 9,
+      pageNumber: 11,
       eyebrow: 'Chapter IV',
       title: 'Phishing & Digital Illusions',
       subtitle: 'Seeing through clever disguises',
@@ -228,7 +228,7 @@ export const BOOK_SPREADS = [
       quote: '“Scammers wear friendly masks—always verify who is really speaking.”',
     },
     right: {
-      pageNumber: 10,
+      pageNumber: 12,
       whatTitle: 'What is Phishing?',
       whatText: 'Messages pretending to be from a friend, game, or school to trick you into sharing info.',
       whyTitle: 'Why is it Important?',
@@ -245,7 +245,7 @@ export const BOOK_SPREADS = [
     id: 'ch-5',
     navLabel: '5. Strangers Online',
     left: {
-      pageNumber: 11,
+      pageNumber: 13,
       eyebrow: 'Chapter V',
       title: 'Meeting Strangers Online',
       subtitle: 'Keeping healthy boundaries in games',
@@ -265,7 +265,7 @@ export const BOOK_SPREADS = [
       quote: '“Screen names can hide anyone—keep your real-world clues private.”',
     },
     right: {
-      pageNumber: 12,
+      pageNumber: 14,
       whatTitle: 'Who are Online Strangers?',
       whatText: 'Anyone you only know through a game, chat room, or social app.',
       whyTitle: 'Why is it Important?',
@@ -282,7 +282,7 @@ export const BOOK_SPREADS = [
     id: 'ch-6',
     navLabel: '6. Digital Identity',
     left: {
-      pageNumber: 13,
+      pageNumber: 15,
       eyebrow: 'Chapter VI',
       title: 'Protecting Your Digital Identity',
       subtitle: 'Guarding your personal footprint',
@@ -307,7 +307,7 @@ export const BOOK_SPREADS = [
       quote: '“Control who can see your profile before shadows slip in.”',
     },
     right: {
-      pageNumber: 14,
+      pageNumber: 16,
       whatTitle: 'What is Digital Identity?',
       whatText: 'The trail of profiles, photos, and comments connected to your name online.',
       whyTitle: 'Why is it Important?',
@@ -324,7 +324,7 @@ export const BOOK_SPREADS = [
     id: 'ch-7',
     navLabel: '7. Digital Shield',
     left: {
-      pageNumber: 15,
+      pageNumber: 17,
       eyebrow: 'Chapter VII',
       title: 'Firewalls & Digital Armor',
       subtitle: 'Building layers of protection',
@@ -344,7 +344,7 @@ export const BOOK_SPREADS = [
       quote: '“Updates and firewalls block threats before they reach your screen.”',
     },
     right: {
-      pageNumber: 16,
+      pageNumber: 18,
       whatTitle: 'What is a Digital Shield?',
       whatText: 'Built-in firewalls, antivirus tools, and software updates that guard your device.',
       whyTitle: 'Why is it Important?',
@@ -361,7 +361,7 @@ export const BOOK_SPREADS = [
     id: 'ch-8',
     navLabel: '8. Safe Social Media',
     left: {
-      pageNumber: 17,
+      pageNumber: 19,
       eyebrow: 'Chapter VIII',
       title: 'The Secret of Safe Social Media',
       subtitle: 'Sharing wisely and respecting others',
@@ -381,7 +381,7 @@ export const BOOK_SPREADS = [
       quote: '“A true hero checks the background before posting a photo.”',
     },
     right: {
-      pageNumber: 18,
+      pageNumber: 20,
       whatTitle: 'What is Safe Sharing?',
       whatText: 'Posting hobbies and fun moments without revealing private locations or others’ secrets.',
       whyTitle: 'Why is it Important?',
@@ -398,7 +398,7 @@ export const BOOK_SPREADS = [
     id: 'ch-9',
     navLabel: '9. Cyberbullying',
     left: {
-      pageNumber: 19,
+      pageNumber: 21,
       eyebrow: 'Chapter IX',
       title: 'Cyberbullying: The Invisible Enemy',
       subtitle: 'Standing strong and speaking up',
@@ -422,7 +422,7 @@ export const BOOK_SPREADS = [
       quote: '“Silence helps bullies; speaking up to a trusted adult stops them.”',
     },
     right: {
-      pageNumber: 20,
+      pageNumber: 22,
       whatTitle: 'What is Cyberbullying?',
       whatText: 'Using messages, posts, or comments to tease, hurt, or exclude someone online.',
       whyTitle: 'Why is it Important?',
@@ -439,7 +439,7 @@ export const BOOK_SPREADS = [
     id: 'ch-10',
     navLabel: '10. Two-Factor Seal',
     left: {
-      pageNumber: 21,
+      pageNumber: 23,
       eyebrow: 'Chapter X',
       title: 'Two-Factor Authentication',
       subtitle: 'Adding a second magical seal',
@@ -459,7 +459,7 @@ export const BOOK_SPREADS = [
       quote: '“Even if someone steals your key, they cannot pass the second seal.”',
     },
     right: {
-      pageNumber: 22,
+      pageNumber: 24,
       whatTitle: 'What is 2FA?',
       whatText: 'A second check—like a 6-digit code—required after you enter your password.',
       whyTitle: 'Why is it Important?',
@@ -476,7 +476,7 @@ export const BOOK_SPREADS = [
     id: 'ch-11',
     navLabel: '11. Smart Science',
     left: {
-      pageNumber: 23,
+      pageNumber: 25,
       eyebrow: 'Chapter XI',
       title: 'Public Wi-Fi & Backups',
       subtitle: 'Smart habits on open networks',
@@ -500,7 +500,7 @@ export const BOOK_SPREADS = [
       quote: '“Science and safety both rely on preparation and backups.”',
     },
     right: {
-      pageNumber: 24,
+      pageNumber: 26,
       whatTitle: 'Why Care About Public Wi-Fi?',
       whatText: 'Open Wi-Fi at cafes or malls can let others peek at unencrypted traffic.',
       whyTitle: 'Why Back Up Files?',
@@ -517,7 +517,7 @@ export const BOOK_SPREADS = [
     id: 'ch-12',
     navLabel: '12. Fact-Checking',
     left: {
-      pageNumber: 25,
+      pageNumber: 27,
       eyebrow: 'Chapter XII',
       title: 'Spotting Fake News & Deepfakes',
       subtitle: 'Investigating clues like a pro',
@@ -537,7 +537,7 @@ export const BOOK_SPREADS = [
       quote: '“Dramatic headlines are often designed to make you share without thinking.”',
     },
     right: {
-      pageNumber: 26,
+      pageNumber: 28,
       whatTitle: 'What is Misinformation?',
       whatText: 'Edited videos, fake screenshots, or made-up stories shared to get clicks.',
       whyTitle: 'Why is it Important?',
@@ -554,7 +554,7 @@ export const BOOK_SPREADS = [
     id: 'ch-13',
     navLabel: '13. Kindness',
     left: {
-      pageNumber: 27,
+      pageNumber: 29,
       eyebrow: 'Chapter XIII',
       title: 'Digital Kindness & Balance',
       subtitle: 'Empathy online and healthy screen time',
@@ -574,7 +574,7 @@ export const BOOK_SPREADS = [
       quote: '“Behind every screen name is a real person with real feelings.”',
     },
     right: {
-      pageNumber: 28,
+      pageNumber: 30,
       whatTitle: 'What is Digital Empathy?',
       whatText: 'Treating others online with the same respect you show in person.',
       whyTitle: 'Why Balance Screen Time?',
@@ -591,7 +591,7 @@ export const BOOK_SPREADS = [
     id: 'ch-14',
     navLabel: '14. Malware Traps',
     left: {
-      pageNumber: 29,
+      pageNumber: 31,
       eyebrow: 'Chapter XIV',
       title: 'Malware & Fake Downloads',
       subtitle: 'Keeping digital parasites out',
@@ -611,7 +611,7 @@ export const BOOK_SPREADS = [
       quote: '“Free game mods from unknown sites often hide unwanted software.”',
     },
     right: {
-      pageNumber: 30,
+      pageNumber: 32,
       whatTitle: 'What is Malware?',
       whatText: 'Harmful software hidden inside fake downloads, cracked games, or shady links.',
       whyTitle: 'Why is it Important?',
@@ -628,7 +628,7 @@ export const BOOK_SPREADS = [
     id: 'ch-15',
     navLabel: '15. Trusted Adults',
     left: {
-      pageNumber: 31,
+      pageNumber: 33,
       eyebrow: 'Chapter XV',
       title: 'Asking Trusted Adults for Help',
       subtitle: 'You never have to solve it alone',
@@ -652,7 +652,7 @@ export const BOOK_SPREADS = [
       quote: '“Telling a parent or teacher is the smartest move when something feels off.”',
     },
     right: {
-      pageNumber: 32,
+      pageNumber: 34,
       whatTitle: 'When Should You Ask for Help?',
       whatText: 'Whenever a message, pop-up, or stranger makes you feel scared, confused, or pressured.',
       whyTitle: 'Why is it Important?',
@@ -669,7 +669,7 @@ export const BOOK_SPREADS = [
     id: 'ch-16',
     navLabel: '16. Smart Devices',
     left: {
-      pageNumber: 33,
+      pageNumber: 35,
       eyebrow: 'Chapter XVI',
       title: 'Smart Home & IoT Safety',
       subtitle: 'Securing speakers, cameras, and tablets',
@@ -689,7 +689,7 @@ export const BOOK_SPREADS = [
       quote: '“Every smart speaker, camera, and router needs a strong password.”',
     },
     right: {
-      pageNumber: 34,
+      pageNumber: 36,
       whatTitle: 'What is Smart Device Safety?',
       whatText: 'Protecting Wi-Fi routers, smart TVs, and voice assistants that connect to the internet.',
       whyTitle: 'Why is it Important?',
@@ -706,7 +706,7 @@ export const BOOK_SPREADS = [
     id: 'ch-17',
     navLabel: '17. Gaming Scams',
     left: {
-      pageNumber: 35,
+      pageNumber: 37,
       eyebrow: 'Chapter XVII',
       title: 'Gaming Scams & Fake Rewards',
       subtitle: 'Protecting your in-game items',
@@ -727,7 +727,7 @@ export const BOOK_SPREADS = [
       quote: '“Real game companies never ask for your password to give rewards.”',
     },
     right: {
-      pageNumber: 36,
+      pageNumber: 38,
       whatTitle: 'What is a Gaming Scam?',
       whatText: 'Tricks offering free skins, coins, or item trades in exchange for your login.',
       whyTitle: 'Why is it Important?',
@@ -744,7 +744,7 @@ export const BOOK_SPREADS = [
     id: 'ch-18',
     navLabel: '18. Cyber Guardian',
     left: {
-      pageNumber: 37,
+      pageNumber: 39,
       eyebrow: 'Finale · XVIII',
       title: 'Becoming a Cyber Guardian',
       subtitle: 'Your oath to stay alert and help others',
@@ -768,7 +768,7 @@ export const BOOK_SPREADS = [
       quote: '“Online safety is a superpower you practice every single day.”',
     },
     right: {
-      pageNumber: 38,
+      pageNumber: 40,
       whatTitle: 'What Makes a Cyber Guardian?',
       whatText: 'Someone who thinks before clicking, guards privacy, and helps younger friends stay safe.',
       whyTitle: 'Your Mission Ahead',
@@ -779,6 +779,43 @@ export const BOOK_SPREADS = [
         'Speak up to a trusted adult whenever something feels off.',
       ],
       remember: 'Congratulations—you completed all 38 pages of Cyber Chronicles!',
+    },
+  },
+  {
+    id: 'ch-quiz',
+    navLabel: 'Guardian Trial',
+    isQuiz: true,
+    left: {
+      pageNumber: 41,
+      eyebrow: 'Final Trial · XIX',
+      title: 'The Cyber Guardian Trial',
+      subtitle: 'Prove your wisdom across five challenges',
+      characterName: 'Cyber Guardian',
+      image: captainAmericaImg,
+      composition: {
+        objectPosition: 'center top',
+        blendMode: 'multiply',
+        hideFrame: true,
+        imageStyle: {
+          maxHeight: 'none',
+          height: 'clamp(230px, 32vh, 275px)',
+          width: 'auto',
+          maxWidth: '100%',
+        },
+        bubbleStyle: { top: '14px', right: '6px', left: 'auto', maxWidth: '126px' },
+        tailSide: 'bottom-left',
+      },
+      speech: 'Answer five trials to earn your Guardian Seal!',
+      quote: '“True mastery is tested by wise choices.”',
+    },
+    right: {
+      pageNumber: 42,
+      whatTitle: 'Cyber Guardian Trial',
+      whatText: 'Test your cybersecurity instincts with five quick questions.',
+      whyTitle: 'Trial Rules',
+      whyText: 'Select the safest answer for each scroll.',
+      tips: [],
+      remember: 'Score 4 or 5 to earn the Golden Cyber Guardian Seal!',
     },
   },
 ];

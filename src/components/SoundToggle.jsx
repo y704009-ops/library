@@ -6,7 +6,7 @@ export function SoundToggle({ soundEnabled, onToggle }) {
       type="button"
       className="sound-toggle-btn"
       aria-pressed={soundEnabled}
-      aria-label={soundEnabled ? 'Mute sound effects' : 'Enable optional sound effects'}
+      aria-label={soundEnabled ? 'Mute sound and narration' : 'Enable sound and narration'}
       onClick={onToggle}
     >
       {soundEnabled ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}

@@ -6,7 +6,15 @@ import { LibraryScene } from './components/LibraryScene';
 import { FloatingBook } from './components/FloatingBook';
 import { ComicReader } from './components/ComicReader';
 import { BackCover } from './components/BackCover';
-import { playUiTone } from './utils/soundEffects';
+import {
+  playUiTone,
+  startAmbientMusic,
+  stopAllAudio,
+  setBookOpenAudioMode,
+  setMusicVolume,
+  setSfxVolume,
+  playWelcomeNarrationOnce,
+} from './utils/soundEffects';
 
 function prefersReducedMotion() {
   return (
@@ -30,6 +38,8 @@ export function App() {
   const [comicPageIndex, setComicPageIndex] = useState(1);
   const [turnDirection, setTurnDirection] = useState('next');
   const [soundEnabled, setSoundEnabled] = useState(false); // Strictly OFF by default
+  const [musicVolume, setMusicVolState] = useState(0.45);
+  const [sfxVolume, setSfxVolState] = useState(0.65);
   const [completionHookOpen, setCompletionHookOpen] = useState(false);
 
   const transitionTimerRef = useRef(null);
@@ -232,8 +242,33 @@ export function App() {
   }, [restoreShelfFocus]);
 
   const handleToggleSound = useCallback(() => {
-    setSoundEnabled((prev) => !prev);
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      if (next) {
+        startAmbientMusic();
+        playWelcomeNarrationOnce(true);
+      } else {
+        stopAllAudio();
+      }
+      return next;
+    });
   }, []);
+
+  const handleMusicVolumeChange = useCallback((val) => {
+    setMusicVolState(val);
+    setMusicVolume(val);
+  }, []);
+
+  const handleSfxVolumeChange = useCallback((val) => {
+    setSfxVolState(val);
+    setSfxVolume(val);
+  }, []);
+
+  useEffect(() => {
+    setBookOpenAudioMode(appState === 'open');
+  }, [appState]);
+
+  useEffect(() => () => stopAllAudio(), []);
 
   const isOverlayActive = appState !== 'onShelf' && activeBookId === FEATURED_BOOK_ID;
 
@@ -271,6 +306,10 @@ export function App() {
         onEnterFromStage4={handleEnterFromStage4}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
+        musicVolume={musicVolume}
+        onMusicVolumeChange={handleMusicVolumeChange}
+        sfxVolume={sfxVolume}
+        onSfxVolumeChange={handleSfxVolumeChange}
       />
 
       {isEntryOverlay ? (
